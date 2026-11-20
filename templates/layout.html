@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<html lang="en" class="h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}TrustHub Networking — Verified B2B & Client Solutions Network{% endblock %}</title>
-  
+
   <!-- PWA Meta Tags -->
   <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="/static/icon-192.png">
-  <meta name="theme-color" content="#10b981">
+  <meta name="theme-color" content="#003f8a">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="TrustHub Networking">
+
+  <!-- Fonts: Google Inter & Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,294 +27,404 @@
   <!-- Alpine.js -->
   <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-  <script>
+  <script id="tailwind-config">
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           colors: {
+            'on-background': '#171c22',
+            'surface-container-low': '#f0f4fc',
+            'on-surface-variant': '#434751',
+            'secondary-fixed': '#d1e4ff',
+            'on-tertiary-fixed': '#271900',
+            'on-secondary-fixed': '#011d35',
+            'on-secondary-container': '#4b637e',
+            'surface-container-high': '#e4e8f1',
+            'on-primary-fixed': '#001a41',
+            'on-error': '#ffffff',
+            'surface-tint': '#2b5cad',
+            'tertiary-container': '#715415',
+            'background': '#f7f9ff',
+            'on-primary': '#ffffff',
+            'on-tertiary': '#ffffff',
+            'secondary': '#49607c',
+            'error-container': '#ffdad6',
+            'on-secondary': '#ffffff',
+            'outline-variant': '#c3c6d3',
+            'surface': '#f7f9ff',
+            'on-error-container': '#93000a',
+            'outline': '#737783',
+            'primary': '#003f8a',
+            'tertiary-fixed': '#ffdea5',
+            'secondary-container': '#c7dfff',
+            'primary-container': '#2457a7',
+            'on-secondary-fixed-variant': '#314863',
+            'on-tertiary-container': '#f3ca80',
+            'on-tertiary-fixed-variant': '#5d4202',
+            'tertiary': '#573d00',
+            'surface-bright': '#f7f9ff',
+            'primary-fixed-dim': '#adc6ff',
+            'on-primary-container': '#bcd0ff',
+            'surface-variant': '#dee3eb',
+            'on-primary-fixed-variant': '#004493',
+            'surface-container': '#eaeef6',
+            'on-surface': '#171c22',
+            'surface-container-lowest': '#ffffff',
+            'primary-fixed': '#d8e2ff',
+            'tertiary-fixed-dim': '#e9c178',
+            'surface-dim': '#d6dae2',
+            'inverse-primary': '#adc6ff',
+            'error': '#ba1a1a',
+            'secondary-fixed-dim': '#b0c9e8',
+            'surface-container-highest': '#dee3eb',
+            'inverse-on-surface': '#edf1f9',
+            'inverse-surface': '#2c3137',
             brand: {
               50: '#f0fdf4',
               100: '#dcfce7',
               200: '#bbf7d0',
               300: '#86efac',
               400: '#4ade80',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-              900: '#14532d',
-            },
-            accent: {
-              500: '#0ea5e9',
-              600: '#0284c7',
+              500: '#003f8a',
+              600: '#003370',
+              700: '#002554',
+              800: '#001a41',
+              900: '#00102b',
             }
+          },
+          borderRadius: {
+            'DEFAULT': '0.125rem',
+            'lg': '0.25rem',
+            'xl': '0.5rem',
+            'full': '0.75rem'
+          },
+          spacing: {
+            'space-xs': '0.25rem',
+            'space-sm': '0.5rem',
+            'margin-desktop': '3rem',
+            'space-md': '1rem',
+            'gutter-lg': '2rem',
+            'gutter': '1.5rem',
+            'margin-mobile': '1rem',
+            'space-2xs': '0.125rem',
+            'space-2xl': '3rem',
+            'space-xl': '2rem',
+            'gutter-sm': '1rem',
+            'margin': '2rem',
+            'space-lg': '1.5rem'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            'headline-sm': ['Inter'],
+            'body-md': ['Inter'],
+            'data-mono': ['Inter'],
+            'label-md': ['Inter'],
+            'headline-xl-mobile': ['Inter'],
+            'label-sm': ['Inter'],
+            'body-sm': ['Inter'],
+            'display-hero-mobile': ['Inter'],
+            'body-lg': ['Inter'],
+            'headline-lg': ['Inter'],
+            'headline-xl': ['Inter'],
+            'headline-md': ['Inter'],
+            'display-hero': ['Inter']
+          },
+          fontSize: {
+            'headline-sm': ['16px', {lineHeight: '22px', letterSpacing: '0em', fontWeight: '600'}],
+            'body-md': ['14px', {lineHeight: '20px', letterSpacing: '0em', fontWeight: '400'}],
+            'data-mono': ['13px', {lineHeight: '18px', letterSpacing: '-0.01em', fontWeight: '500'}],
+            'label-md': ['13px', {lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '500'}],
+            'headline-xl-mobile': ['24px', {lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600'}],
+            'label-sm': ['11px', {lineHeight: '14px', letterSpacing: '0.04em', fontWeight: '600'}],
+            'body-sm': ['12px', {lineHeight: '16px', letterSpacing: '0em', fontWeight: '400'}],
+            'display-hero-mobile': ['32px', {lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700'}],
+            'body-lg': ['16px', {lineHeight: '24px', letterSpacing: '0em', fontWeight: '400'}],
+            'headline-lg': ['22px', {lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600'}],
+            'headline-xl': ['30px', {lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '600'}],
+            'headline-md': ['18px', {lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '600'}],
+            'display-hero': ['40px', {lineHeight: '48px', letterSpacing: '-0.02em', fontWeight: '700'}]
           }
         }
       }
-    }
+    };
   </script>
+
   <style>
-    [x-cloak] { display: none !important; }
-    .glass-card {
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
     }
-    .glow-emerald {
-      box-shadow: 0 0 40px -10px rgba(34, 197, 94, 0.25);
+    ::-webkit-scrollbar { display: none; }
+    [x-cloak] { display: none !important; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
     }
   </style>
 </head>
-<body class="min-h-full flex flex-col bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 font-sans antialiased text-slate-200 selection:bg-brand-500 selection:text-white pb-16 md:pb-0">
+<body class="min-h-full flex flex-col bg-background font-sans antialiased text-on-surface selection:bg-primary-fixed selection:text-primary pb-16 md:pb-0">
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <!-- Fixed Top Header -->
+  <header class="fixed top-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-[rgba(16,42,69,0.08)] shadow-[0_1px_4px_rgba(16,42,69,0.03)]">
+    <div class="h-16 max-w-[1360px] mx-auto px-gutter flex items-center justify-between gap-space-md">
       
-      <!-- Brand Logo -->
-      <a href="/" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-2xl bg-black border border-amber-500/40 p-0.5 flex items-center justify-center shadow-lg shadow-amber-500/10 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
-          <img src="/static/images/logo_emblem.png" alt="TrustHub Logo" class="w-full h-full object-cover rounded-xl" />
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="text-xl font-extrabold tracking-tight text-white">Trust<span class="text-amber-400">Hub</span></span>
-            <span class="text-xs uppercase tracking-widest font-bold text-emerald-400">Networking</span>
+      <!-- Logo & Wordmark -->
+      <div class="flex items-center gap-space-lg">
+        <a href="/" class="flex items-center gap-space-sm group">
+          <div class="w-9 h-9 rounded-xl bg-black border border-amber-500/40 p-0.5 flex items-center justify-center shadow-sm overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+            <img src="/static/images/logo_emblem.png" alt="TrustHub Logo" class="w-full h-full object-cover rounded-lg" />
           </div>
-          <div class="text-[9px] text-slate-400 font-medium tracking-wider flex items-center gap-1">
-            <span>trusthubnetworking.com</span>
-            <span class="text-slate-600">•</span>
-            <span class="text-amber-300/90 font-medium italic">The Right Connection.</span>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-1">
+              <span class="font-headline-sm text-headline-sm text-primary tracking-tight font-extrabold">TRUST<span class="text-[#b58728]">HUB</span></span>
+            </div>
+            <span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">The Right Connection</span>
           </div>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Links with Dropdowns -->
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
-        
-        <!-- HOME -->
-        <a href="/" class="hover:text-white transition-colors tracking-wide uppercase text-xs">Home</a>
-
-        <!-- B2B REFERRAL NETWORK ▾ Dropdown -->
-        <div x-data="{ open: false }" class="relative" @click.away="open = false">
-          <button @click="open = !open" class="flex items-center gap-1 hover:text-white transition-colors tracking-wide uppercase text-xs focus:outline-none">
-            <span>🏢 B2B Circles</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" :class="open ? 'rotate-180' : ''"></i>
-          </button>
-          <div x-show="open" x-cloak class="absolute left-0 mt-3 w-72 p-2 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl z-50 text-xs space-y-1">
-            <a href="/#professions" @click="open = false" class="block p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <div class="font-bold text-emerald-400">All 12 Verified Circles</div>
-              <div class="text-[10px] text-slate-400">Real Estate, Travel, Sponsored Trips, Catering, Tech</div>
-            </a>
-            <a href="/app?mode=b2b" @click="open = false" class="block p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <div class="font-bold">B2B Leads Feed & Exchange</div>
-              <div class="text-[10px] text-slate-400">Claim high-value deals with verified peers</div>
-            </a>
-            <a href="/post-lead" @click="open = false" class="block p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <div class="font-bold">Broadcast Excess Client Inquiry</div>
-              <div class="text-[10px] text-slate-400">Hand off leads & earn deal commissions</div>
-            </a>
-            <a href="/#request-circle" @click="open = false" class="block p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <div class="font-bold">Request a New Vertical</div>
-              <div class="text-[10px] text-slate-400">We launch circles in 24 hours</div>
-            </a>
-          </div>
-        </div>
-
-        <!-- B2B2C / CLIENT SOLUTIONS ▾ Dropdown -->
-        <div x-data="{ open: false }" class="relative" @click.away="open = false">
-          <button @click="open = !open" class="flex items-center gap-1 hover:text-white transition-colors tracking-wide uppercase text-xs focus:outline-none">
-            <span>🎯 Client Services</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform" :class="open ? 'rotate-180' : ''"></i>
-          </button>
-          <div x-show="open" x-cloak class="absolute left-0 mt-3 w-72 p-2 rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl z-50 text-xs space-y-1">
-            <a href="/#services-property" @click="open = false" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <span class="text-base">🏢</span>
-              <div>
-                <div class="font-bold">NCR Property & Real Estate</div>
-                <div class="text-[10px] text-slate-400">Direct verified builder & resale mandates</div>
-              </div>
-            </a>
-            <a href="/#services-travel-packages" @click="open = false" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <span class="text-base">✈️</span>
-              <div>
-                <div class="font-bold">Tour Packages & Vacations</div>
-                <div class="text-[10px] text-slate-400">Customized domestic, international & family holidays</div>
-              </div>
-            </a>
-            <a href="/#services-sponsored-trips" @click="open = false" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <span class="text-base">🎁</span>
-              <div>
-                <div class="font-bold text-amber-300">FREE Sponsored Trips</div>
-                <div class="text-[10px] text-slate-400">Brand collaborations, creator & funded getaways</div>
-              </div>
-            </a>
-
-            <a href="/#services-catering-events" @click="open = false" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-
-              <span class="text-base">🍽️</span>
-              <div>
-                <div class="font-bold">Catering & Event Production</div>
-                <div class="text-[10px] text-slate-400">Wedding banquets, stage, LED & gala setups</div>
-              </div>
-            </a>
-            <a href="/#services-tech" @click="open = false" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <span class="text-base">💻</span>
-              <div>
-                <div class="font-bold">Websites, Apps & Software</div>
-                <div class="text-[10px] text-slate-400">Custom business portals, mobile apps & CRM</div>
-              </div>
-            </a>
-            <a href="/#services-legal" @click="open = false" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-800 text-slate-200 hover:text-white transition">
-              <span class="text-base">⚖️</span>
-              <div>
-                <div class="font-bold">Legal & High Court Counsel</div>
-                <div class="text-[10px] text-slate-400">Registry check, litigation defense & contracts</div>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <!-- ABOUT / ADVANTAGES -->
-        <a href="/#advantages" class="hover:text-white transition-colors tracking-wide uppercase text-xs">Why TrustHub</a>
-
-        <!-- CLIENT PORTAL LINK -->
-        <a href="/client-portal" class="hover:text-white transition-colors tracking-wide uppercase text-xs flex items-center gap-1.5 text-teal-400">
-          <i data-lucide="inbox" class="w-3.5 h-3.5"></i>
-          <span>Client Desk</span>
         </a>
 
-        {% if current_user and current_user.role != 'admin' %}
-          <a href="/app" class="text-brand-400 hover:text-brand-300 flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-500/10 border border-brand-500/20">
-            <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Member Dashboard
+        <!-- Desktop Nav Links -->
+        <nav class="hidden xl:flex items-center gap-space-lg">
+          <a href="/" class="font-body-md text-body-md text-primary font-semibold hover:text-primary transition-colors py-space-sm">Home</a>
+          <a href="/#communities" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors py-space-sm">15 Industry Hubs</a>
+          <a href="/app" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors py-space-sm flex items-center gap-1">
+            <span>Live Exchange</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           </a>
-        {% endif %}
-      </nav>
+          <a href="/#how-it-works" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors py-space-sm">Protocol & Trust</a>
+          <a href="/#services" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors py-space-sm">Client Solutions</a>
+        </nav>
+      </div>
 
-      <!-- Right Actions / User Selector -->
-      <div class="flex items-center gap-3">
+      <!-- Right Action CTAs -->
+      <div class="flex items-center gap-space-md">
+        <!-- Post Lead CTA -->
+        <a href="/post-lead" class="hidden sm:flex items-center gap-space-xs px-space-md py-2 bg-primary hover:bg-[#1b4484] text-on-primary font-label-md text-label-md rounded-lg shadow-sm transition-all hover:scale-[1.02]">
+          <span class="material-symbols-outlined text-[18px]">add_circle</span>
+          <span>Post Requirement / Refer</span>
+        </a>
+
+        <!-- Search Icon -> Direct to Lead Search -->
+        <a href="/app" aria-label="Search Exchange" class="w-9 h-9 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </a>
+
+        <!-- User Authentication State -->
         {% if current_user %}
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-space-xs pl-space-xs border-l border-[rgba(16,42,69,0.08)]">
             {% if current_user.role == 'admin' %}
-              <a href="/admin" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold hover:bg-amber-500/20 transition">
-                <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-                <span>Admin Panel</span>
+              <a href="/admin" class="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-tertiary text-xs font-bold hover:bg-amber-500/20 transition">
+                <span class="material-symbols-outlined text-[16px]">shield</span>
+                <span>Admin</span>
               </a>
             {% else %}
-              <a href="/app" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700 transition">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="font-medium truncate max-w-[120px]">{{ current_user.full_name }}</span>
+              <a href="/app" class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs text-on-surface border border-[rgba(16,42,69,0.08)] transition">
+                <div class="relative flex items-center justify-center">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                </div>
+                <span class="font-semibold truncate max-w-[110px]">{{ current_user.full_name }}</span>
               </a>
             {% endif %}
-            <a href="/logout" class="text-xs text-slate-400 hover:text-white px-2 py-1">Logout</a>
+            <a href="/logout" class="text-xs text-on-surface-variant hover:text-error px-2 py-1 transition-colors">Logout</a>
           </div>
         {% else %}
-          <a href="/login" class="text-xs font-bold text-slate-300 hover:text-white px-2.5 py-1.5">Sign In</a>
-          <a href="/onboard" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-emerald-500 hover:from-brand-500 hover:to-emerald-400 text-slate-950 font-bold text-xs shadow-md shadow-brand-600/20 transition-all hover:scale-[1.02]">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>Join Network</span>
-          </a>
+          <div class="flex items-center gap-2 pl-space-xs border-l border-[rgba(16,42,69,0.08)]">
+            <a href="/login" class="text-xs font-semibold text-on-surface-variant hover:text-primary px-2.5 py-1.5 transition-colors">Sign In</a>
+            <a href="/onboard" class="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-secondary text-white font-semibold text-xs hover:bg-primary transition shadow-sm">
+              <span>Join Network</span>
+            </a>
+          </div>
         {% endif %}
       </div>
+
     </div>
   </header>
 
-  <!-- Flash / Banner if any -->
-  {% block banner %}{% endblock %}
+  <!-- Banner / Alerts if any -->
+  <div class="pt-16">
+    {% block banner %}{% endblock %}
+  </div>
 
   <!-- Main Content Area -->
   <main class="flex-1">
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 border-t border-slate-800 backdrop-blur-lg px-4 py-2">
+  <!-- Mobile Bottom Sticky Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-surface/95 border-t border-[rgba(16,42,69,0.1)] backdrop-blur-lg px-4 py-2">
     <div class="flex items-center justify-around text-xs">
-      <a href="/" class="flex flex-col items-center gap-1 text-slate-400 hover:text-brand-400 py-1">
-        <i data-lucide="home" class="w-5 h-5"></i>
-        <span>Home</span>
+      <a href="/" class="flex flex-col items-center gap-0.5 text-primary font-semibold py-1">
+        <span class="material-symbols-outlined text-[20px]">home</span>
+        <span class="text-[10px]">Home</span>
       </a>
-      <a href="/onboard" class="flex flex-col items-center gap-1 text-emerald-400 py-1 font-semibold">
-        <i data-lucide="plus-circle" class="w-5 h-5"></i>
-        <span>Join B2B</span>
+      <a href="/#communities" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary py-1">
+        <span class="material-symbols-outlined text-[20px]">grid_view</span>
+        <span class="text-[10px]">15 Hubs</span>
       </a>
-      <a href="/#services" class="flex flex-col items-center gap-1 text-teal-400 py-1 font-semibold">
-        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
-        <span>Services</span>
+      <a href="/post-lead" class="flex flex-col items-center gap-0.5 text-primary font-bold py-1">
+        <span class="material-symbols-outlined text-[22px] text-primary">add_circle</span>
+        <span class="text-[10px]">Post Deal</span>
       </a>
-      <a href="/app" class="flex flex-col items-center gap-1 text-slate-400 hover:text-brand-400 py-1">
-        <i data-lucide="layers" class="w-5 h-5"></i>
-        <span>Dashboard</span>
+      <a href="/app" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary py-1">
+        <span class="material-symbols-outlined text-[20px]">handshake</span>
+        <span class="text-[10px]">Exchange</span>
       </a>
+      {% if current_user %}
+        <a href="/app" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary py-1">
+          <span class="material-symbols-outlined text-[20px]">account_circle</span>
+          <span class="text-[10px]">Profile</span>
+        </a>
+      {% else %}
+        <a href="/login" class="flex flex-col items-center gap-0.5 text-on-surface-variant hover:text-primary py-1">
+          <span class="material-symbols-outlined text-[20px]">login</span>
+          <span class="text-[10px]">Sign In</span>
+        </a>
+      {% endif %}
     </div>
   </nav>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950 text-slate-400 text-xs py-10 mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-black border border-amber-500/40 p-0.5 flex items-center justify-center text-slate-950 shadow shrink-0 overflow-hidden">
-            <img src="/static/images/logo_emblem.png" alt="TrustHub" class="w-full h-full object-cover rounded-lg" />
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-bold text-slate-200">Trust<span class="text-amber-400">Hub</span> Networking</span>
-              <span class="text-xs text-slate-500">• trusthubnetworking.com</span>
+  <!-- Institutional Stitch 6-Column Footer -->
+  <footer class="w-full bg-surface-container-low border-t border-[rgba(16,42,69,0.08)] mt-16">
+    <div class="max-w-[1360px] mx-auto px-gutter pt-space-2xl pb-space-xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-space-xl mb-space-2xl">
+        
+        <!-- Brand Info & Institutional Email Subscribe -->
+        <div class="lg:col-span-2 flex flex-col gap-space-md">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-8 h-8 rounded-lg bg-black border border-amber-500/40 p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+              <img src="/static/images/logo_emblem.png" alt="TrustHub" class="w-full h-full object-cover rounded-md" />
             </div>
-            <div class="text-[10px] text-slate-400">The Right Connection. • Connect More. Earn More.</div>
+            <span class="font-headline-sm text-headline-sm text-primary tracking-tight font-extrabold">TRUSTHUB</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+            The institutional-grade professional networking and referral exchange platform. Facilitating high-conviction partnerships across NCR and global enterprise ecosystems.
+          </p>
+          
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded bg-[rgba(198,161,91,0.12)] border border-[rgba(198,161,91,0.35)] text-tertiary">
+              <span class="material-symbols-outlined text-[16px]">verified_user</span>
+              <span class="font-label-sm text-label-sm font-semibold">Bank-Grade Stake Verification</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-space-xs pt-space-md">
+            <span class="font-label-md text-label-md text-on-surface font-semibold">Stay informed on vetted marketplace opportunities</span>
+            <form action="/request-circle" method="POST" class="flex gap-space-xs">
+              <input name="name" type="hidden" value="Newsletter Subscriber">
+              <input name="suggested_profession" type="hidden" value="Newsletter Update">
+              <input class="h-10 px-space-md rounded-lg bg-surface border border-[rgba(16,42,69,0.16)] text-on-surface font-body-sm text-body-sm focus:border-primary focus:outline-none flex-1 max-w-xs" placeholder="Enter WhatsApp or Email" name="phone" type="text" required />
+              <button class="h-10 px-space-md bg-secondary hover:bg-primary text-on-secondary rounded-lg font-label-md text-label-md transition-colors" type="submit">Subscribe</button>
+            </form>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-6">
-          <a href="/#professions" class="hover:text-slate-200">B2B Circles</a>
-          <a href="/#services" class="hover:text-slate-200">Client Services</a>
-          <a href="/#advantages" class="hover:text-slate-200">Why TrustHub</a>
-          <a href="/client-portal" class="hover:text-teal-400">Client Desk</a>
-          <a href="tel:+918529171368" class="flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition">
-            <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>+91 85291 71368</span>
-          </a>
-          <a href="https://instagram.com/trusthub.networking" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-slate-300 hover:text-pink-400 transition">
-            <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
-            <span>@trusthub.networking</span>
-          </a>
+
+        <!-- Platform Links -->
+        <div class="flex flex-col gap-space-sm">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Platform</h4>
+          <ul class="flex flex-col gap-space-xs">
+            <li><a href="/#communities" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Verified Directory</a></li>
+            <li><a href="/app" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Referral Exchange</a></li>
+            <li><a href="/post-lead" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Broadcast Deals</a></li>
+            <li><a href="/client-portal" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Client Desk</a></li>
+            <li><a href="/#how-it-works" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Performance Escrow</a></li>
+          </ul>
         </div>
+
+        <!-- 15 Communities -->
+        <div class="flex flex-col gap-space-sm">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">15 Communities</h4>
+          <ul class="flex flex-col gap-space-xs">
+            <li><a href="/#communities" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Real Estate & Property</a></li>
+            <li><a href="/#communities" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Legal & Compliance</a></li>
+            <li><a href="/#communities" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Tour & Travel Packages</a></li>
+            <li><a href="/#communities" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">FREE Sponsored Trips</a></li>
+            <li><a href="/#communities" class="font-body-md text-body-md text-primary font-semibold hover:underline">View All 15 Sectors →</a></li>
+          </ul>
+        </div>
+
+        <!-- Solutions by Role -->
+        <div class="flex flex-col gap-space-sm">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Solutions by Role</h4>
+          <ul class="flex flex-col gap-space-xs">
+            <li><a href="/onboard" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">For Customers</a></li>
+            <li><a href="/onboard" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">For Professionals</a></li>
+            <li><a href="/onboard" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">For Enterprises</a></li>
+            <li><a href="https://wa.me/918529171368" target="_blank" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Corporate Sponsors</a></li>
+            <li><a href="/app" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Brokers & Partners</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact & Social -->
+        <div class="flex flex-col gap-space-sm">
+          <h4 class="font-headline-sm text-headline-sm text-on-surface">Direct Contacts</h4>
+          <ul class="flex flex-col gap-space-xs">
+            <li>
+              <a href="tel:+918529171368" class="font-body-md text-body-md text-on-surface-variant hover:text-primary flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-primary">call</span>
+                <span>+91 85291 71368</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/918529171368" target="_blank" class="font-body-md text-body-md text-on-surface-variant hover:text-emerald-600 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-emerald-600">chat</span>
+                <span>WhatsApp Priority Desk</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/trusthub.networking" target="_blank" class="font-body-md text-body-md text-on-surface-variant hover:text-pink-600 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-pink-600">photo_camera</span>
+                <span>@trusthub.networking</span>
+              </a>
+            </li>
+            <li><a href="/#how-it-works" class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface">Dispute Escrow Standard</a></li>
+          </ul>
+        </div>
+
       </div>
-      <div class="mt-6 pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-3">
-        <div>&copy; 2026 TrustHub (trusthubnetworking.com). <em>Whatever You Need, We're Connected.</em></div>
-        <div class="flex items-center gap-4">
-          <a href="https://wa.me/918529171368" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 flex items-center gap-1">
-            <i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp Priority Support
-          </a>
-          <a href="https://instagram.com/trusthub.networking" target="_blank" rel="noopener noreferrer" class="text-pink-400 hover:text-pink-300 flex items-center gap-1">
-            Instagram: trusthub.networking
-          </a>
+
+      <!-- Bottom Line -->
+      <div class="pt-space-lg border-t border-[rgba(16,42,69,0.08)] flex flex-col md:flex-row items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant">
+        <div>&copy; 2026 TrustHub Networking (trusthubnetworking.com). <em>The Right Connection. Whatever You Need, We're Connected.</em></div>
+        <div class="flex items-center gap-space-lg">
+          <span class="flex items-center gap-space-2xs text-tertiary font-semibold">
+            <span class="material-symbols-outlined text-[16px]">lock</span> Encrypted Vault Architecture
+          </span>
+          <a href="https://wa.me/918529171368" target="_blank" class="hover:text-on-surface cursor-pointer transition-colors">Security Overview</a>
+          <span class="hover:text-on-surface transition-colors flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            System Status: Operational
+          </span>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- PWA Install Floating Banner (Mobile & Desktop App Prompt) -->
-  <div id="pwa-install-banner" class="hidden fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 p-4 rounded-2xl bg-slate-900/95 border border-brand-500/50 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3">
+  <!-- PWA Install Floating Banner -->
+  <div id="pwa-install-banner" class="hidden fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 p-4 rounded-2xl bg-surface border border-primary/30 shadow-2xl backdrop-blur-md flex items-center justify-between gap-3">
     <div class="flex items-center gap-3">
-      <img src="/static/icon-192.png" alt="App Icon" class="w-10 h-10 rounded-xl border border-brand-500/40 shrink-0">
+      <img src="/static/icon-192.png" alt="App Icon" class="w-10 h-10 rounded-xl border border-primary/20 shrink-0">
       <div>
-        <div class="text-xs font-bold text-white">Install TrustHub App</div>
-        <div class="text-[10px] text-slate-400">1-tap home screen access on phone</div>
+        <div class="text-xs font-bold text-on-surface">Install TrustHub App</div>
+        <div class="text-[10px] text-on-surface-variant">1-tap home screen access on phone</div>
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
-      <button id="pwa-install-btn" class="px-3 py-1.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-xs shadow-md transition">
+      <button id="pwa-install-btn" class="px-3 py-1.5 rounded-xl bg-primary hover:bg-[#1b4484] text-white font-bold text-xs shadow-md transition">
         Install
       </button>
-      <button onclick="document.getElementById('pwa-install-banner').classList.add('hidden')" class="p-1.5 text-slate-400 hover:text-white text-xs">&times;</button>
+      <button onclick="document.getElementById('pwa-install-banner').classList.add('hidden')" class="p-1.5 text-on-surface-variant hover:text-on-surface text-xs">&times;</button>
     </div>
   </div>
 
   <script>
     // Initialize Lucide icons
-    lucide.createIcons();
+    if (window.lucide) {
+      lucide.createIcons();
+    }
 
     // Register PWA Service Worker
     if ('serviceWorker' in navigator) {
@@ -336,20 +453,12 @@
         if (!deferredPrompt) return;
         deferredPrompt.prompt();
         const { outcome } = await deferredPrompt.userChoice;
-        console.log('User response to install prompt:', outcome);
         deferredPrompt = null;
         if (installBanner) {
           installBanner.classList.add('hidden');
         }
       });
     }
-
-    window.addEventListener('appinstalled', () => {
-      console.log('TrustHub Networking PWA installed successfully!');
-      if (installBanner) {
-        installBanner.classList.add('hidden');
-      }
-    });
   </script>
 </body>
 </html>

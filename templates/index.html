@@ -1,606 +1,407 @@
 {% extends "layout.html" %}
 
-{% block title %}TrustHub Networking — Verified B2B Circles & Direct Client Solutions{% endblock %}
+{% block title %}TrustHub Networking — Verified B2B Circles & Institutional Deal Exchange{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="relative overflow-hidden pt-12 pb-20 lg:pt-16 lg:pb-24">
-  <!-- Subtle Glow Effect -->
-  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-brand-500/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
-  
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<div x-data="{ serviceModal: false, activeServiceName: 'Direct Concierge Requirement' }">
+
+<!-- ==========================================
+     SECTION 0: HERO & ROLE SELECTOR & SEARCH
+     ========================================== -->
+<section class="relative w-full overflow-hidden bg-gradient-to-b from-surface-container-low via-surface to-surface pb-space-2xl">
+  <div class="max-w-[1360px] mx-auto px-gutter pt-space-xl">
     
-    <!-- TrustHub Official Logo Badge -->
-    <div class="mb-6 flex justify-center">
-      <div class="p-2 sm:p-2.5 rounded-3xl bg-slate-900/90 border border-amber-500/40 shadow-2xl shadow-amber-500/10 inline-flex items-center gap-3.5 pr-6 backdrop-blur-md">
-        <div class="w-14 h-14 rounded-2xl bg-black border border-amber-500/30 overflow-hidden flex items-center justify-center shrink-0">
-          <img src="/static/images/logo_emblem.png" alt="TrustHub Logo" class="w-full h-full object-cover" />
-        </div>
-        <div class="text-left">
-          <div class="text-xl sm:text-2xl font-black tracking-tight text-white leading-none">TRUST<span class="text-amber-400">HUB</span></div>
-          <div class="text-[9px] font-extrabold tracking-[0.25em] text-slate-300 uppercase mt-1">NETWORKING</div>
-          <div class="text-[10px] text-amber-300/90 italic font-medium">The Right Connection.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tagline 1 Pill -->
-    <div class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-slate-900/90 border border-brand-500/30 text-xs text-brand-300 font-semibold mb-6 shadow-lg shadow-brand-500/5">
-      <span class="w-2 h-2 rounded-full bg-brand-400 animate-ping"></span>
-      <span class="tracking-wide">Whatever You Need, We're Connected</span>
-    </div>
-
-    <!-- Core Motto & Headline -->
-    <h1 class="text-4xl sm:text-6xl font-extrabold text-white max-w-4xl mx-auto leading-tight sm:leading-tight">
-      Never Let a Client Inquiry <span class="inline-block bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300 bg-clip-text text-transparent font-extrabold">Go to Waste</span>.
-    </h1>
-
-    <!-- Tagline 2 Highlight -->
-    <p class="mt-4 text-base sm:text-xl font-extrabold tracking-wider uppercase text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-300">
-      Connect More. Earn More.
-    </p>
-
-    <p class="mt-3 text-base sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
-      Welcome to <strong>TrustHub Networking</strong> (by TrustHub) — where verified business referral circles and direct high-ticket client solutions work hand in hand.
-    </p>
-
-    <!-- Objective 2-Option Purpose Gateway -->
-    <div class="mt-12 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+    <!-- Grid Hero Container -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center mb-space-2xl">
       
-      <!-- Option 1: B2B Peer Referral Network -->
-      <div class="p-6 sm:p-8 rounded-3xl glass-card border border-emerald-500/40 hover:border-emerald-400 bg-gradient-to-b from-slate-900/90 to-slate-950 flex flex-col justify-between shadow-2xl transition group relative overflow-hidden">
-        <div class="absolute top-0 right-0 px-3.5 py-1 rounded-bl-2xl bg-emerald-500/20 text-emerald-300 font-bold text-[10px] uppercase tracking-wider border-b border-l border-emerald-500/30">
-          ✨ Verified Circles
-        </div>
+      <!-- Left Column: Copy & Role Selector -->
+      <div class="lg:col-span-7 flex flex-col gap-space-lg">
         
-        <div>
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-            <i data-lucide="building-2" class="w-6 h-6"></i>
-          </div>
-          
-          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Path 1: Businesses & Professionals</span>
-          <h3 class="text-2xl font-black text-white mt-1 mb-2">B2B Referral Network</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-            Join verified peer circles in your exact industry. Exchange high-ticket leads, collaborate on client requirements, and access official WhatsApp groups with direct partner access.
+        <!-- Authority Micro-Badge -->
+        <div class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed self-start shadow-sm">
+          <span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Institutional Grade B2B Referral Network</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-primary mx-1"></span>
+          <span class="font-label-sm text-label-sm text-on-secondary-fixed-variant">15 Vetted Hubs</span>
+        </div>
+
+        <!-- Main Typography -->
+        <div class="flex flex-col gap-space-sm">
+          <h1 class="font-display-hero text-display-hero text-on-surface tracking-tight leading-tight">
+            Turn Professional Connections Into <span class="text-primary underline decoration-tertiary-fixed decoration-4 underline-offset-8">Real Business Opportunities</span>
+          </h1>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl pt-space-xs">
+            Connect across 15+ verified industry communities to exchange client referrals, find trusted service partners, and scale your enterprise network with zero noise.
           </p>
-
-          <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span><strong>12 Industry Circles:</strong> Real Estate, Law, Tech, Travel & Sponsored Trips</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span><strong>Monetize Excess Inquiries:</strong> Earn cuts on closed deals</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span><strong>Direct WhatsApp Community:</strong> Fast 1-click coordination</span>
-            </li>
-          </ul>
         </div>
 
-        <div>
-          <a href="#professions" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all hover:scale-[1.01]">
-            <span>Join B2B Peer Circles</span> &rarr;
-          </a>
-          <div class="mt-2 text-[10px] text-center text-slate-400">Zero Joining Fee for Early Partners • Immediate WhatsApp Access</div>
-        </div>
-      </div>
-
-      <!-- Option 2: Direct Client Services (B2B2C) -->
-      <div class="p-6 sm:p-8 rounded-3xl glass-card border border-teal-500/40 hover:border-teal-400 bg-gradient-to-b from-slate-900/90 to-slate-950 flex flex-col justify-between shadow-2xl transition group relative overflow-hidden">
-        <div class="absolute top-0 right-0 px-3.5 py-1 rounded-bl-2xl bg-teal-500/20 text-teal-300 font-bold text-[10px] uppercase tracking-wider border-b border-l border-teal-500/30">
-          🎯 Executive Concierge
-        </div>
-        
-        <div>
-          <div class="w-12 h-12 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center mb-5 group-hover:scale-105 transition-transform">
-            <i data-lucide="briefcase" class="w-6 h-6"></i>
+        <!-- Interactive Persona Switcher -->
+        <div class="flex flex-col gap-space-sm p-space-sm rounded-xl bg-surface-container shadow-sm">
+          <!-- Tabs -->
+          <div class="grid grid-cols-3 gap-space-xs p-space-2xs bg-surface-container-highest rounded-lg text-center" id="role-selector-tabs">
+            <button class="role-btn py-2.5 px-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface" id="tab-customer" onclick="setRole('customer')" type="button">
+              I am a Customer
+            </button>
+            <button class="role-btn py-2.5 px-space-sm rounded-lg font-label-md text-label-md transition-all bg-surface-container-lowest text-primary shadow-sm font-semibold" id="tab-pro" onclick="setRole('pro')" type="button">
+              I am a Professional
+            </button>
+            <button class="role-btn py-2.5 px-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface" id="tab-business" onclick="setRole('business')" type="button">
+              I am a Business / Vendor
+            </button>
           </div>
-          
-          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400">Path 2: Clients & Consumers</span>
-          <h3 class="text-2xl font-black text-white mt-1 mb-2">Direct Client Solutions</h3>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-            Looking for verified high-ticket business solutions? Our centralized Executive Priority Desk connects you with vetted specialists with verified quality & transparent delivery.
-          </p>
 
-          <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
-              <span><strong>NCR Property:</strong> Verified builder floors, resale & commercial</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
-              <span><strong>Tour Packages & Vacations:</strong> Customized domestic & international trips</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
-              <span><strong>FREE Sponsored Trips:</strong> Creator, brand & promotional retreats</span>
-            </li>
-
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
-              <span><strong>Tech & Software:</strong> Full-stack apps, MVP & web portals</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <i data-lucide="check-circle-2" class="w-4 h-4 text-teal-400 shrink-0"></i>
-              <span><strong>Legal Counsel:</strong> Property vetting & litigation defense</span>
-            </li>
-          </ul>
+          <!-- Dynamic Role Detail & CTA Bar -->
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md p-space-md bg-surface-container-lowest rounded-lg">
+            <div class="flex items-center gap-space-sm">
+              <div class="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary shrink-0" id="role-icon-box">
+                <span class="material-symbols-outlined text-[24px]">handshake</span>
+              </div>
+              <div>
+                <div class="font-headline-sm text-headline-sm text-on-surface" id="role-heading">Monetize Your Network & Receive Verified Inbounds</div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant" id="role-subtext">Stake reputation, receive audited client requirements, and earn formalized referral bounties.</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-space-xs w-full md:w-auto">
+              <a href="/onboard" class="flex-1 md:flex-initial px-space-lg py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm text-center" id="role-primary-cta">
+                Join as Professional
+              </a>
+              <a href="/app" class="px-space-md py-2.5 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-lg font-label-md text-label-md transition-colors">
+                Explore
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <a href="#services" class="w-full py-3.5 px-6 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-slate-700 shadow-lg transition-all hover:scale-[1.01]">
-            <span>Explore Solutions & Hire</span> &rarr;
-          </a>
-          <div class="mt-2 text-[10px] text-center text-slate-400">Zero Middleman Markup • Verified Priority Coordination</div>
-        </div>
-      </div>
-
-
-    </div>
-
-    <!-- Quick Stats Strip -->
-    <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-      <div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800">
-        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">100%</div>
-        <div class="text-xs text-slate-400 mt-1">Vetted Professionals</div>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800">
-        <div class="text-2xl sm:text-3xl font-extrabold text-white">12+ Circles</div>
-        <div class="text-xs text-slate-400 mt-1">High-Trust Verticals</div>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800">
-        <div class="text-2xl sm:text-3xl font-extrabold text-teal-400">B2B + B2C</div>
-
-        <div class="text-xs text-slate-400 mt-1">Free Lifetime Circles</div>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800">
-        <div class="text-2xl sm:text-3xl font-extrabold text-teal-400">2 Models</div>
-        <div class="text-xs text-slate-400 mt-1">B2B + Client Fulfillment</div>
-      </div>
-      <div class="p-4 rounded-2xl bg-slate-900/50 border border-slate-800">
-        <div class="text-2xl sm:text-3xl font-extrabold text-brand-400">1-Click</div>
-        <div class="text-xs text-slate-400 mt-1">WhatsApp Coordination</div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- Our Flagship Services & Solutions Section (Direct Services Showcase) -->
-<section id="services" x-data="{ serviceModal: false, activeServiceName: '' }" class="py-20 bg-slate-950 border-t border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    {% if request.query_params.get('service_success') %}
-    <div class="mb-10 p-4 rounded-2xl bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 text-xs flex items-center justify-between gap-3 shadow-xl max-w-2xl mx-auto">
-      <div class="flex items-center gap-2.5 text-left">
-        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-        <span><strong>Inquiry Received by Priority Desk:</strong> Thank you! A dedicated relationship manager will reach out on your WhatsApp within 2 hours with verified options.</span>
-      </div>
-      <a href="/" class="text-emerald-400 hover:text-white font-bold shrink-0">&times;</a>
-    </div>
-    {% endif %}
-
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <span class="px-3.5 py-1.5 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold uppercase tracking-wider border border-brand-500/20">
-        Whatever You Need, We're Connected
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Verified Business Services & Solutions</h2>
-      <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-        Beyond our peer-to-peer referral circles, our centralized Executive Priority Desk directly coordinates high-ticket verified business services backed by top-tier industry veterans.
-      </p>
-    </div>
-
-
-    <!-- 5 Flagship Service Desks -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-      
-      <!-- Service 1: Real Estate Advisory -->
-      <div id="services-property" class="p-5 rounded-3xl glass-card border border-slate-800 hover:border-emerald-500/50 flex flex-col justify-between transition group bg-gradient-to-b from-slate-900/60 to-slate-950">
-        <div>
-          <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i data-lucide="building-2" class="w-5 h-5"></i>
+        <!-- Dual Intent Search Box -->
+        <form action="/app" method="GET" class="p-space-sm bg-surface-container-lowest rounded-xl shadow-md flex flex-col md:flex-row items-center gap-space-xs">
+          <div class="flex items-center gap-space-xs px-space-md py-2 w-full md:flex-1 bg-surface-container-low rounded-lg">
+            <span class="material-symbols-outlined text-primary text-[20px]">search</span>
+            <input name="search" class="bg-transparent w-full text-on-surface font-body-md text-body-md focus:outline-none placeholder:text-on-surface-variant/70" placeholder="What service, industry, or requirement?" type="text"/>
           </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">Real Estate Desk</span>
-          <h3 class="text-base font-bold text-white mt-2 mb-2">NCR Property & Real Estate</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mb-4">
-            Buy, sell, or lease luxury apartments, commercial floors, or plots in Gurgaon, Noida & Delhi. Direct verified mandates with clear titles.
-          </p>
-          <ul class="space-y-1.5 text-[11px] text-slate-400 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Zero unverified street brokers</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Verified registry & title vetting</li>
-          </ul>
-        </div>
-        <button @click="activeServiceName = 'Property & NCR Real Estate'; serviceModal = true" class="w-full py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20">
-          <span>Inquire Property</span> &rarr;
-        </button>
-      </div>
-
-      <!-- Service 2: Tour Packages & Vacations -->
-      <div id="services-travel-packages" class="p-5 rounded-3xl glass-card border border-slate-800 hover:border-teal-500/50 flex flex-col justify-between transition group bg-gradient-to-b from-slate-900/60 to-slate-950">
-        <div>
-          <div class="w-11 h-11 rounded-2xl bg-teal-500/10 text-teal-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i data-lucide="plane" class="w-5 h-5"></i>
+          <div class="flex items-center gap-space-xs px-space-md py-2 w-full md:w-56 bg-surface-container-low rounded-lg">
+            <span class="material-symbols-outlined text-secondary text-[20px]">location_on</span>
+            <input name="location" class="bg-transparent w-full text-on-surface font-body-md text-body-md focus:outline-none placeholder:text-on-surface-variant/70" placeholder="NCR, Delhi, Remote" type="text" value="Delhi NCR & Remote"/>
           </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-teal-400 px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/20">Holidays Desk</span>
-          <h3 class="text-base font-bold text-white mt-2 mb-2">Tour Packages & Vacations</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mb-4">
-            Custom domestic & international tour packages, family vacations, honeymoon trips, group travel itineraries, and verified transport & stay arrangements.
-          </p>
-          <ul class="space-y-1.5 text-[11px] text-slate-400 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Domestic & International custom itineraries</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-teal-400"></i> Complete stays, flights, cabs & sightseeing</li>
-          </ul>
-        </div>
-        <button @click="activeServiceName = 'Tour Packages & Custom Vacations'; serviceModal = true" class="w-full py-2.5 px-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-teal-500/20">
-          <span>Inquire Tour Packages</span> &rarr;
-        </button>
-      </div>
-
-      <!-- Service 3: FREE Sponsored Trips (B2C) -->
-      <div id="services-sponsored-trips" class="p-5 rounded-3xl glass-card border border-slate-800 hover:border-amber-500/50 flex flex-col justify-between transition group bg-gradient-to-b from-slate-900/60 to-slate-950">
-        <div>
-          <div class="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i data-lucide="gift" class="w-5 h-5"></i>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Sponsored Desk</span>
-          <h3 class="text-base font-bold text-white mt-2 mb-2">FREE Sponsored Trips</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mb-4">
-            Get access to brand-sponsored getaways, influencer collabs, corporate-funded retreats, and promotional travel opportunities.
-          </p>
-          <ul class="space-y-1.5 text-[11px] text-slate-400 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Fully / partially sponsored getaways</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Creator, influencer & brand tie-ups</li>
-          </ul>
-        </div>
-        <button @click="activeServiceName = 'FREE Sponsored Trips & Getaways'; serviceModal = true" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-400 hover:from-amber-400 hover:to-emerald-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
-          <span>Apply for Sponsored Trip</span> &rarr;
-        </button>
-      </div>
-
-
-
-
-      <!-- Service 3: Catering & Event Management -->
-      <div id="services-catering-events" class="p-5 rounded-3xl glass-card border border-slate-800 hover:border-amber-500/50 flex flex-col justify-between transition group bg-gradient-to-b from-slate-900/60 to-slate-950">
-        <div>
-          <div class="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i data-lucide="utensils" class="w-5 h-5"></i>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Events & Food Desk</span>
-          <h3 class="text-base font-bold text-white mt-2 mb-2">Catering & Event Production</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mb-4">
-            Commercial wedding catering (500-2500+ pax) with live artisan counters, stage setup, LED video walls, sound systems, and complete event production.
-          </p>
-          <ul class="space-y-1.5 text-[11px] text-slate-400 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Banquets, weddings & corporate catering</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-amber-400"></i> Stage, LED, sound & artist management</li>
-          </ul>
-        </div>
-        <button @click="activeServiceName = 'Catering & Event Production Services'; serviceModal = true" class="w-full py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-amber-500/20">
-          <span>Inquire Catering & Events</span> &rarr;
-        </button>
-      </div>
-
-      <!-- Service 4: Websites, Apps & Tech Development -->
-      <div id="services-tech" class="p-5 rounded-3xl glass-card border border-slate-800 hover:border-brand-500/50 flex flex-col justify-between transition group bg-gradient-to-b from-slate-900/60 to-slate-950">
-        <div>
-          <div class="w-11 h-11 rounded-2xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i data-lucide="laptop" class="w-5 h-5"></i>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400 px-2 py-0.5 rounded bg-brand-500/10 border border-brand-500/20">Technology Desk</span>
-          <h3 class="text-base font-bold text-white mt-2 mb-2">Websites, Apps & Software</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mb-4">
-            Custom websites, business portals, CRM systems, mobile apps & WhatsApp bots engineered with milestone escrow safety.
-          </p>
-          <ul class="space-y-1.5 text-[11px] text-slate-400 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-400"></i> High-performance web & mobile apps</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-brand-400"></i> WhatsApp bots & automation</li>
-          </ul>
-        </div>
-        <button @click="activeServiceName = 'Websites, Apps & Tech Development'; serviceModal = true" class="w-full py-2.5 px-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-brand-500/20">
-          <span>Inquire Tech</span> &rarr;
-        </button>
-      </div>
-
-      <!-- Service 5: Legal & Litigation -->
-      <div id="services-legal" class="p-5 rounded-3xl glass-card border border-slate-800 hover:border-rose-500/50 flex flex-col justify-between transition group bg-gradient-to-b from-slate-900/60 to-slate-950">
-        <div>
-          <div class="w-11 h-11 rounded-2xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-            <i data-lucide="scale" class="w-5 h-5"></i>
-          </div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 px-2 py-0.5 rounded bg-rose-500/10 border border-rose-500/20">Legal Counsel Desk</span>
-          <h3 class="text-base font-bold text-white mt-2 mb-2">High Court Legal Counsel</h3>
-          <p class="text-xs text-slate-300 leading-relaxed mb-4">
-            High Court & Supreme Court advocates for property registry title vetting, commercial contracts, and civil dispute defense.
-          </p>
-          <ul class="space-y-1.5 text-[11px] text-slate-400 mb-5">
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-rose-400"></i> Title deed vetting & registry checks</li>
-            <li class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-rose-400"></i> High Court litigation & dispute defense</li>
-          </ul>
-        </div>
-        <button @click="activeServiceName = 'Legal & Litigation Services'; serviceModal = true" class="w-full py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 shadow-md shadow-rose-500/20">
-          <span>Inquire Legal</span> &rarr;
-        </button>
-      </div>
-
-    </div>
-
-    <!-- Direct Services Inquiry Modal -->
-    <div x-show="serviceModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-      <div @click.away="serviceModal = false" class="max-w-md w-full p-6 rounded-3xl glass-card border border-slate-700 shadow-2xl space-y-5">
-        
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <div>
-            <span class="text-[10px] uppercase font-bold text-brand-400 tracking-wider">TrustHub Client Solutions</span>
-            <h3 class="text-base font-bold text-white" x-text="activeServiceName"></h3>
-          </div>
-          <button @click="serviceModal = false" class="text-slate-400 hover:text-white text-lg">&times;</button>
-        </div>
-
-        <p class="text-xs text-slate-300">
-          Fill in your requirement below. Our Executive Priority Desk will connect you directly with a verified lead partner within 2 hours.
-        </p>
-
-        <form action="/cross-referral" method="POST" class="space-y-4">
-          <input type="hidden" name="target_service" :value="activeServiceName">
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Your Name:</label>
-            <input type="text" name="user_name" required placeholder="Full Name" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-brand-500">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Your WhatsApp Number:</label>
-            <input type="tel" name="user_phone" required placeholder="e.g. 9811XXXXXX" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-brand-500">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Requirement Details:</label>
-            <textarea name="requirement_details" rows="3" required placeholder="Tell us what you are looking for..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-brand-500"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Approximate Budget (Optional):</label>
-            <input type="text" name="budget_range" placeholder="e.g. ₹2 Cr / ₹1.5 Lakhs / ₹40,000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-brand-500">
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 via-emerald-500 to-teal-500 hover:from-brand-500 hover:to-teal-400 text-slate-950 font-bold text-xs shadow-lg shadow-brand-500/20 transition flex items-center justify-center gap-2">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>Submit Requirement to Priority Desk &rarr;</span>
+          <button class="w-full md:w-auto px-space-lg py-3 bg-secondary hover:bg-primary text-on-secondary rounded-lg font-label-md text-label-md transition-colors flex items-center justify-center gap-space-xs shrink-0 shadow-sm" type="submit">
+            <span>Find Opportunities</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
           </button>
         </form>
 
+      </div>
 
+      <!-- Right Column: Visual Bento Stack -->
+      <div class="lg:col-span-5 relative">
+        <!-- Ambient Backing Glow -->
+        <div class="absolute -top-12 -right-12 w-96 h-96 bg-primary-fixed-dim/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative flex flex-col gap-space-md">
+          
+          <!-- Hero Featured Card with Rich Image -->
+          <div class="p-space-md bg-surface-container-lowest rounded-xl shadow-md overflow-hidden relative">
+            <div class="relative h-48 w-full rounded-lg overflow-hidden mb-space-md">
+              <img class="w-full h-full object-cover" alt="Corporate deal exchange" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCR9PiQbEJb2f-NdrMaA3GmkosWe3JfXyugUvozHEkoice_INQ5p-N2CDU9OaEznJBkDC-W27__y0SEh_F-8iQxjQOoQDel0uZ5U_Wu0SzmvkLUt37PIUM1MreRCa-oKjF6jN7eVS7NgQ0R85Mvq7zlusmJqejSPNir14AKT34TV7Nz57H0RhWX4UrcM2PR89VmxgPrjXu5a54XQn8YEXwabh8BXJP-WBFzdslX5g"/>
+              <div class="absolute top-space-sm left-space-sm bg-surface-container-lowest/90 backdrop-blur-md px-space-sm py-1 rounded-md text-on-surface font-label-sm text-label-sm shadow-sm flex items-center gap-space-2xs">
+                <span class="w-2 h-2 rounded-full bg-[#1A7F48] animate-pulse"></span>
+                <span>Active Deal Escrow</span>
+              </div>
+              <div class="absolute bottom-space-sm right-space-sm bg-tertiary-fixed text-on-tertiary-fixed font-data-mono text-data-mono px-space-sm py-1 rounded-md font-bold shadow-sm">
+                ₹8.5 Cr Asset Mandate
+              </div>
+            </div>
+            
+            <div class="flex items-start justify-between gap-space-md">
+              <div>
+                <div class="flex items-center gap-space-xs mb-1">
+                  <span class="font-headline-sm text-headline-sm text-on-surface font-bold">Commercial Real Estate Deal</span>
+                  <span class="material-symbols-outlined text-tertiary text-[18px]">verified</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Closed via TrustHub verified intro within 48 hours.</p>
+              </div>
+              <div class="text-right">
+                <div class="font-label-sm text-label-sm text-on-surface-variant">Referral Staked</div>
+                <div class="font-headline-sm text-headline-sm text-primary font-bold">₹1,25,000 Cut</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Floating Micro Card: Activity Radar -->
+          <div class="grid grid-cols-2 gap-space-md">
+            <div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm">
+              <div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]">verified_user</span>
+              </div>
+              <div>
+                <div class="font-headline-sm text-headline-sm text-on-surface font-bold">100%</div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant">KYB / Phone Screened</div>
+              </div>
+            </div>
+            <div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-space-sm">
+              <div class="w-12 h-12 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[24px]">trending_up</span>
+              </div>
+              <div>
+                <div class="font-headline-sm text-headline-sm text-on-surface font-bold">94.2%</div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant">Deal Acceptance</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trust & Activity Metrics Ticker Bar -->
+    <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-space-lg text-center">
+        <div class="flex flex-col items-center">
+          <span class="font-display-hero text-display-hero text-primary font-bold">48,200+</span>
+          <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">Verified Members</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant/80">Across Delhi NCR & PAN India</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-display-hero text-display-hero text-on-surface font-bold">₹14.2 Cr+</span>
+          <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">Active Deal Volume</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant/80">Staked & Exchanged (LTM)</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-display-hero text-display-hero text-tertiary font-bold">94%</span>
+          <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">Avg. Acceptance Rate</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant/80">Vs 12% in unstructured feeds</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-display-hero text-display-hero text-secondary font-bold">15</span>
+          <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mt-1">Curated Industry Hubs</span>
+          <span class="font-body-sm text-body-sm text-on-surface-variant/80">Zero spam, zero cold outreach</span>
+        </div>
       </div>
     </div>
 
   </div>
 </section>
 
-<!-- 5 Core Business Advantages Section -->
-<section id="advantages" class="py-20 bg-slate-900/50 border-t border-b border-slate-800/80">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- ==========================================
+     SECTION 1: THE TRUSTHUB ARCHITECTURE
+     ========================================== -->
+<section id="how-it-works" class="w-full bg-surface-container-low py-space-2xl">
+  <div class="max-w-[1360px] mx-auto px-gutter">
     
-    <div class="text-center max-w-3xl mx-auto mb-16">
-      <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-3">Why Professionals Choose Us</h2>
-      <p class="text-3xl sm:text-4xl font-extrabold text-white">The 5 Core Advantages of TrustHub</p>
-      <p class="mt-4 text-slate-300 text-sm sm:text-base">
-        Traditional WhatsApp and Facebook groups are plagued with spam, unverified brokers, and broken promises. We engineered a platform built specifically for high-trust professional deal closing.
-      </p>
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+      <div class="max-w-2xl">
+        <div class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest mb-space-2xs">The TrustHub Architecture</div>
+        <h2 class="font-headline-xl text-headline-xl text-on-surface">Why TrustHub Outperforms Generic Groups & Feeds</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Social feeds and unmonitored chat groups drown legitimate dealflow in unvetted promotions. TrustHub institutes protocol-governed introductions.</p>
+      </div>
+      <div class="inline-flex items-center gap-space-xs px-space-md py-2 rounded-lg bg-surface-container text-on-surface-variant font-label-md text-label-md">
+        <span class="material-symbols-outlined text-[18px] text-tertiary">security</span>
+        <span>Dual-Party Staked Introductions</span>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <!-- 3 Feature Comparison Pillars -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
       
-      <!-- Advantage 1 -->
-      <div class="p-8 rounded-2xl glass-card border border-slate-800 hover:border-brand-500/50 transition-all group">
-        <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-          <i data-lucide="trending-up" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-white mb-3">1. Zero Lead Wastage</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Every inquiry you can't service (wrong budget, out of area, booked calendar) is lost revenue. Post it to your private circle, let a verified peer close it, and earn your referral cut.
-        </p>
-      </div>
-
-      <!-- Advantage 2 -->
-      <div class="p-8 rounded-2xl glass-card border border-slate-800 hover:border-brand-500/50 transition-all group">
-        <div class="w-12 h-12 rounded-xl bg-accent-500/10 text-accent-500 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-          <i data-lucide="shield-check" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-white mb-3">2. 100% Vetted & Spam-Free</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          No scammers, casual observers, or spammers. Every applicant undergoes admin vetting and credential review before receiving access to circle leads and peer phone numbers.
-        </p>
-      </div>
-
-      <!-- Advantage 3 -->
-      <div class="p-8 rounded-2xl glass-card border border-slate-800 hover:border-brand-500/50 transition-all group">
-        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-          <i data-lucide="receipt" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-white mb-3">3. Automated Commission Ledger</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          No more chasing peer brokers or partners for your referral cut. Our built-in deal tracker and commission ledger provide clear accountability and audit logs from claim to closure.
-        </p>
-      </div>
-
-      <!-- Advantage 4 -->
-      <div class="p-8 rounded-2xl glass-card border border-slate-800 hover:border-brand-500/50 transition-all group">
-        <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-          <i data-lucide="message-square" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-white mb-3">4. Instant WhatsApp Handoff</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Work directly where business gets done. When you claim a lead, the platform generates a 1-click WhatsApp chat pre-filled with the exact Lead ID and deal requirements.
-        </p>
-      </div>
-
-      <!-- Advantage 5 -->
-      <div class="p-8 rounded-2xl glass-card border border-slate-800 hover:border-brand-500/50 transition-all group">
-        <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-          <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-white mb-3">5. 30-Day Free Trial First</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Start 100% free with zero upfront payment. Experience real deal flow, close referrals, and only choose to renew if the platform proves valuable for your business.
-        </p>
-      </div>
-
-      <!-- Bonus: Cross-Vertical Agility -->
-      <div class="p-8 rounded-2xl glass-card border border-slate-800 hover:border-brand-500/50 transition-all group bg-gradient-to-br from-slate-900 to-slate-950">
-        <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-          <i data-lucide="sparkles" class="w-6 h-6"></i>
-        </div>
-        <h3 class="text-xl font-bold text-white mb-3">Built for Every Profession</h3>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Whether you are a Travel Agent, Mechanical Engineer, Realtor, Lawyer, or Architect — each profession has its own isolated, focused exchange with zero unrelated clutter.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- Cross-Circle Synergy Feature: More than just leads in your field -->
-<section class="py-16 bg-gradient-to-r from-brand-950/40 via-slate-900 to-emerald-950/30 border-t border-b border-brand-500/20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <span class="px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold uppercase tracking-wider border border-brand-500/30">
-        ✨ Cross-Industry Advantage
-      </span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">One Community. Instant Access to Every Industry.</h2>
-      <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-        You come to TrustHub Networking for leads in your profession — but whenever you need verified services for yourself or your business, our network puts the most trusted peers at your fingertips with zero spam.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <!-- Example 1: Lawyer buying property -->
-      <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">⚖️</div>
-          <div>
-            <div class="text-xs font-bold text-white">Lawyer looking for Property?</div>
-            <div class="text-[11px] text-emerald-400">Direct VIP Real Estate Access</div>
-          </div>
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          No dealing with unverified street brokers. Get connected directly with verified NCR brokers with vetted registry titles and zero commission disputes.
-        </p>
-      </div>
-
-      <!-- Example 2: Property Dealer planning a trip -->
-      <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-teal-500/40 transition">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold text-lg">🏢</div>
-          <div>
-            <div class="text-xs font-bold text-white">Dealer planning a Vacation?</div>
-            <div class="text-[11px] text-teal-400">Direct B2B Wholesale Tour Rates</div>
-          </div>
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Skip retail booking markups. Book family holidays, Dubai/Goa packages, or corporate trips directly through verified Tour Operators in our Travel Circle.
-        </p>
-      </div>
-
-      <!-- Example 3: Consultant needing tech or legal -->
-      <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-brand-500/40 transition">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center font-bold text-lg">💻</div>
-          <div>
-            <div class="text-xs font-bold text-white">Need a Website, App or Legal Brief?</div>
-            <div class="text-[11px] text-brand-400">Vetted Tech & Legal Advocates</div>
-          </div>
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Get custom software, websites, or corporate legal agreements handled with peer accountability and Founder-assisted escrow.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Active Communities & Request a New Circle Section -->
-<section id="professions" class="py-20">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-      <div>
-        <h2 class="text-xs font-bold uppercase tracking-widest text-brand-400 mb-2">Available Circles</h2>
-        <p class="text-3xl font-extrabold text-white">Dedicated Profession Networks</p>
-      </div>
-      <p class="text-slate-400 text-sm max-w-md">
-        Choose your industry to join the network and get added directly to the official WhatsApp community group.
-      </p>
-    </div>
-
-    <!-- Profession Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {% for g in groups %}
-      <div x-data="{ showCharges: false }" class="p-6 rounded-2xl glass-card border border-slate-800 flex flex-col justify-between hover:border-slate-700 transition">
+      <!-- Pillar 1 -->
+      <div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded bg-slate-800 text-brand-400 border border-slate-700">
-              {{ g.category }}
-            </span>
-            <span class="flex items-center gap-1 text-[11px] text-emerald-400 font-medium">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Active Circle
-            </span>
+          <div class="w-14 h-14 rounded-xl bg-primary-fixed flex items-center justify-center text-primary mb-space-md">
+            <span class="material-symbols-outlined text-[32px]">verified_user</span>
           </div>
-          
-          <h3 class="text-lg font-bold text-white mb-2">{{ g.name }}</h3>
-          <p class="text-xs text-slate-300 line-clamp-2 mb-4">{{ g.description }}</p>
-          
-          <div class="flex items-center justify-between text-[11px] text-slate-400 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800/80 mb-4">
-            <div class="text-slate-300 font-medium flex items-center gap-1.5">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-brand-400"></i>
-              <span>Verified Direct Handoff</span>
-            </div>
-            <div class="text-emerald-400 font-extrabold bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/20 flex items-center gap-1">
-              <i data-lucide="check" class="w-3 h-3"></i>
-              <span>VERIFIED</span>
-            </div>
+          <div class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold mb-2">
+            <span class="material-symbols-outlined text-[14px]">shield</span> ZERO PSEUDONYMITY
           </div>
-
-          <div class="mb-4 text-[11px] text-slate-400 flex items-center gap-2">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>Early Access • Official WhatsApp Group Included</span>
-          </div>
+          <h3 class="font-headline-lg text-headline-lg text-on-surface mb-space-sm font-bold">Verified Identity & Trust Badges</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Every participating professional and firm undergoes multi-layered KYC, business registration audits, and credential checks before entering marketplace exchanges.
+          </p>
         </div>
+        <div class="pt-space-md mt-space-md bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Verification Level</span>
+          <span class="font-data-mono text-data-mono font-bold text-primary">Level 3 Institutional</span>
+        </div>
+      </div>
 
-        <a href="/onboard?group_id={{ g.id }}" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-brand-600 hover:text-slate-950 text-white text-xs font-bold flex items-center justify-center gap-2 transition">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Join Circle & WhatsApp Group</span>
+      <!-- Pillar 2 -->
+      <div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary mb-space-md">
+            <span class="material-symbols-outlined text-[32px]">rule</span>
+          </div>
+          <div class="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm font-semibold mb-2">
+            <span class="material-symbols-outlined text-[14px]">contract</span> AUDITED ENGAGEMENT
+          </div>
+          <h3 class="font-headline-lg text-headline-lg text-on-surface mb-space-sm font-bold">Active Referral Protocol</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Formalized client introductions replace casual tag-alongs. Define client budget, project scope, referral fee schedule, and mutual agreements upfront.
+          </p>
+        </div>
+        <div class="pt-space-md mt-space-md bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Deal Settlement Safety</span>
+          <span class="font-data-mono text-data-mono font-bold text-[#1A7F48]">Protected Settlement</span>
+        </div>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+        <div>
+          <div class="w-14 h-14 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary mb-space-md">
+            <span class="material-symbols-outlined text-[32px]">hub</span>
+          </div>
+          <div class="inline-flex items-center gap-1 text-tertiary font-label-sm text-label-sm font-semibold mb-2">
+            <span class="material-symbols-outlined text-[14px]">filter_alt</span> CONTEXTUAL DEALFLOW
+          </div>
+          <h3 class="font-headline-lg text-headline-lg text-on-surface mb-space-sm font-bold">Industry-Specific Ecosystems</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Dedicated, moderated hubs for Real Estate, IT, Legal, Finance, Travel, Catering, and more. No generic feeds, no spam solicitations, only qualified inquiries.
+          </p>
+        </div>
+        <div class="pt-space-md mt-space-md bg-surface-container-low p-space-sm rounded-lg flex items-center justify-between">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Moderation Quality</span>
+          <span class="font-data-mono text-data-mono font-bold text-on-surface">Zero Unqualified Feeds</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Protocol Flow Infographic Strip -->
+    <div class="mt-space-xl p-space-lg bg-surface-container-lowest rounded-xl shadow-sm flex flex-col lg:flex-row items-center justify-between gap-space-lg">
+      <div class="flex items-center gap-space-sm">
+        <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-md">1</div>
+        <div>
+          <div class="font-label-md text-label-md font-semibold text-on-surface">Requirement Logged</div>
+          <div class="font-body-sm text-body-sm text-on-surface-variant">Scope & budget verified</div>
+        </div>
+      </div>
+      <span class="material-symbols-outlined text-outline-variant hidden lg:block">arrow_forward</span>
+      <div class="flex items-center gap-space-sm">
+        <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-md">2</div>
+        <div>
+          <div class="font-label-md text-label-md font-semibold text-on-surface">Algorithmic Match & Notification</div>
+          <div class="font-body-sm text-body-sm text-on-surface-variant">Verified circle specialists alerted</div>
+        </div>
+      </div>
+      <span class="material-symbols-outlined text-outline-variant hidden lg:block">arrow_forward</span>
+      <div class="flex items-center gap-space-sm">
+        <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-label-md">3</div>
+        <div>
+          <div class="font-label-md text-label-md font-semibold text-on-surface">Warm Handshake & Terms</div>
+          <div class="font-body-sm text-body-sm text-on-surface-variant">Direct phone / WhatsApp handoff</div>
+        </div>
+      </div>
+      <span class="material-symbols-outlined text-outline-variant hidden lg:block">arrow_forward</span>
+      <div class="flex items-center gap-space-sm">
+        <div class="w-8 h-8 rounded-full bg-[#1A7F48] text-white flex items-center justify-center font-bold text-label-md">4</div>
+        <div>
+          <div class="font-label-md text-label-md font-semibold text-on-surface">Deal Close & Referral Split</div>
+          <div class="font-body-sm text-body-sm text-on-surface-variant">Finder fee honorably settled</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 2: 15 CURATED INDUSTRY HUBS
+     ========================================== -->
+<section id="communities" class="w-full bg-surface py-space-2xl">
+  <div class="max-w-[1360px] mx-auto px-gutter">
+    
+    <!-- Section Head -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+      <div>
+        <div class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest mb-space-2xs">Verified Hubs</div>
+        <h2 class="font-headline-xl text-headline-xl text-on-surface font-extrabold">15 Curated Industry Communities</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Explore deep vertical ecosystems where specialized firms trade high-ticket client introductions.</p>
+      </div>
+      <div class="flex items-center gap-space-xs">
+        <a href="/onboard" class="px-space-md py-2 bg-primary hover:bg-[#1b4484] text-white rounded-lg font-label-md text-label-md transition-colors flex items-center gap-space-xs shadow-sm">
+          <span>Join a Circle (Free)</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
         </a>
       </div>
+    </div>
 
+    <!-- Dynamic Communities Grid (Rendered from DB Vertical Groups) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-space-md">
+      {% for g in groups %}
+      <div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md hover:translate-y-[-2px] transition-all flex flex-col justify-between group border border-[rgba(16,42,69,0.06)]">
+        <div>
+          <div class="flex items-center justify-between mb-space-sm">
+            <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+              {% if 'Real Estate' in g.name or 'Property' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">apartment</span>
+              {% elif 'Software' in g.name or 'IT' in g.name or 'Tech' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">terminal</span>
+              {% elif 'Legal' in g.name or 'Law' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">gavel</span>
+              {% elif 'Financial' in g.name or 'Finance' in g.name or 'Accounting' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">account_balance</span>
+              {% elif 'Construction' in g.name or 'Architecture' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">engineering</span>
+              {% elif 'Marketing' in g.name or 'Digital' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">campaign</span>
+              {% elif 'Interior' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">architecture</span>
+              {% elif 'Manufacturing' in g.name or 'Wholesale' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">precision_manufacturing</span>
+              {% elif 'Tour' in g.name or 'Travel' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">flight</span>
+              {% elif 'Sponsored' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">card_giftcard</span>
+              {% elif 'Catering' in g.name or 'Event' in g.name %}
+                <span class="material-symbols-outlined text-[22px]">restaurant</span>
+              {% else %}
+                <span class="material-symbols-outlined text-[22px]">hub</span>
+              {% endif %}
+            </div>
+            <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-semibold">
+              {{ g.category }}
+            </span>
+          </div>
+
+          <h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors font-bold">{{ g.name }}</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">{{ g.description }}</p>
+        </div>
+
+        <div class="mt-space-md">
+          <div class="pt-space-sm bg-surface-container-low p-space-xs rounded-lg mb-space-sm">
+            <div class="flex items-center justify-between font-data-mono text-data-mono text-xs">
+              <span class="text-on-surface-variant flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Verified Circle
+              </span>
+              <span class="text-[#1A7F48] font-bold">Active Reqs</span>
+            </div>
+          </div>
+
+          <a href="/onboard?group_id={{ g.id }}" class="w-full py-2 px-3 rounded-lg bg-surface-container hover:bg-primary hover:text-white text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
+            <span>Join WhatsApp Group</span>
+            <span class="material-symbols-outlined text-[16px]">chat</span>
+          </a>
+        </div>
+      </div>
       {% endfor %}
     </div>
 
-    <!-- Request a Custom Profession Circle Box -->
-    <div class="mt-12 p-8 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-slate-700 shadow-xl">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-        <div class="lg:col-span-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Growing Daily</span>
-          <h3 class="text-2xl font-bold text-white mt-1">Don't See Your Industry?</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-            We launch new dedicated profession circles within 24 hours. Tell us your field (e.g. Solar Contractors, Event Planners, Chartered Accountants) and we'll create your group.
+    <!-- Request a Custom Profession Circle Form -->
+    <div class="mt-space-2xl p-space-xl bg-surface-container-lowest rounded-xl shadow-md border border-[rgba(16,42,69,0.08)]">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg items-center">
+        <div>
+          <span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Fast Circle Launch</span>
+          <h3 class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1">Don't See Your Industry?</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+            We launch new dedicated vertical circles within 24 hours. Submit your field and get immediate WhatsApp community onboarding.
           </p>
         </div>
 
-        <form action="/request-circle" method="POST" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input type="text" name="name" required placeholder="Your Name" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:ring-1 focus:ring-brand-500">
-          <input type="tel" name="phone" required placeholder="WhatsApp Number" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:ring-1 focus:ring-brand-500">
-          <input type="text" name="suggested_profession" required placeholder="Profession / Industry" class="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:ring-1 focus:ring-brand-500">
-          <input type="text" name="city" required placeholder="City / Operating Region" class="sm:col-span-2 bg-slate-950 border border-slate-700 rounded-xl px-4 py-2.5 text-xs text-white focus:ring-1 focus:ring-brand-500">
-          <button type="submit" class="bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-xs rounded-xl py-2.5 px-4 transition flex items-center justify-center gap-1.5">
-            <i data-lucide="plus" class="w-4 h-4"></i>
+        <form action="/request-circle" method="POST" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+          <input type="text" name="name" required placeholder="Your Name" class="bg-surface-container-low border border-[rgba(16,42,69,0.12)] rounded-lg px-4 py-2.5 text-xs text-on-surface focus:outline-none focus:border-primary">
+          <input type="tel" name="phone" required placeholder="WhatsApp Number" class="bg-surface-container-low border border-[rgba(16,42,69,0.12)] rounded-lg px-4 py-2.5 text-xs text-on-surface focus:outline-none focus:border-primary">
+          <input type="text" name="suggested_profession" required placeholder="Industry / Specialty" class="bg-surface-container-low border border-[rgba(16,42,69,0.12)] rounded-lg px-4 py-2.5 text-xs text-on-surface focus:outline-none focus:border-primary">
+          <input type="text" name="city" required placeholder="City / Operating Region" class="sm:col-span-2 bg-surface-container-low border border-[rgba(16,42,69,0.12)] rounded-lg px-4 py-2.5 text-xs text-on-surface focus:outline-none focus:border-primary">
+          <button type="submit" class="bg-primary hover:bg-[#1b4484] text-white font-label-md text-label-md font-bold rounded-lg py-2.5 px-4 transition flex items-center justify-center gap-1 shadow-sm">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span>
             <span>Request Circle</span>
           </button>
         </form>
@@ -610,167 +411,454 @@
   </div>
 </section>
 
-<!-- Pricing Section -->
-<!-- The TrustHub Business Model Section -->
-<section id="pricing" class="py-20 bg-slate-900/40 border-t border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold uppercase tracking-wider border border-brand-500/20 mb-3">
-      <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-      <span>Early Access Partner Program</span>
-    </div>
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white">The TrustHub Business Model</h2>
-    <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-2xl mx-auto">
-      Connect, collaborate and close deals with verified peers. Simple, transparent and success-driven.
-    </p>
+<!-- ==========================================
+     SECTION 3: AUDITED REQUIREMENTS & LIVE EXCHANGE
+     ========================================== -->
+<section id="exchange" class="w-full bg-surface-container-low py-space-2xl">
+  <div class="max-w-[1360px] mx-auto px-gutter">
     
-    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 text-left max-w-6xl mx-auto">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+      <div>
+        <div class="inline-flex items-center gap-space-2xs px-2 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-semibold mb-space-2xs">
+          <span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+          LIVE EXCHANGE
+        </div>
+        <h2 class="font-headline-xl text-headline-xl text-on-surface font-extrabold">Audited Requirements & Open Referrals</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Real-time opportunities with pre-allocated budgets, verified member identities, and formalized referral commissions.</p>
+      </div>
+      <div class="flex items-center gap-space-xs">
+        <span class="font-body-sm text-body-sm text-on-surface-variant">Updating in real-time</span>
+        <a href="/app" aria-label="Refresh exchange" class="p-2 bg-surface-container-lowest rounded-lg text-primary hover:bg-surface-container transition-colors shadow-sm flex items-center">
+          <span class="material-symbols-outlined text-[18px]">refresh</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Feed Exchange Stack -->
+    <div class="flex flex-col gap-space-md">
       
-      <!-- Pillar 1: Verified B2B Circles -->
-      <div class="p-8 rounded-3xl glass-card border border-brand-500/30 hover:border-brand-400 flex flex-col justify-between transition bg-gradient-to-b from-brand-950/20 to-slate-900/70 shadow-xl">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-brand-400">Pillar 1 • B2B Peer Circles</span>
-            <span class="text-[10px] uppercase font-extrabold px-2.5 py-0.5 rounded bg-brand-500/20 text-brand-300">Early Access</span>
+      <!-- Real Leads from Database if available -->
+      {% if featured_leads %}
+        {% for l in featured_leads %}
+        <div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+            
+            <div class="flex items-start gap-space-md">
+              <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[26px]">handshake</span>
+              </div>
+              <div class="flex flex-col">
+                <div class="flex flex-wrap items-center gap-space-xs mb-1">
+                  <span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase font-semibold">
+                    {{ l.group_name }}
+                  </span>
+                  <span class="px-space-xs py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">monetization_on</span> 
+                    {{ l.commission_type or 'Commission Split' }}
+                  </span>
+                  <span class="font-data-mono text-data-mono text-on-surface-variant">Live Deal</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">
+                  {{ l.title }}
+                </h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-2">
+                  {{ l.description }}
+                </p>
+                <div class="flex items-center gap-space-md mt-space-sm">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-primary text-[16px]">business</span>
+                    <span class="font-body-sm text-body-sm text-on-surface font-medium">{{ l.author_business or l.author_name or 'Verified Partner' }}</span>
+                    <span class="material-symbols-outlined text-tertiary text-[14px]">verified</span>
+                  </div>
+                  <span class="text-on-surface-variant/40">·</span>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">Location: <strong class="text-primary font-semibold">{{ l.author_city or 'Delhi NCR' }}</strong></span>
+                  <span class="text-on-surface-variant/40">·</span>
+                  <span class="font-body-sm text-body-sm text-[#1A7F48] font-medium flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[14px]">lock</span> Verified Lead
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-xs shrink-0 pt-space-sm lg:pt-0">
+              <div class="text-right hidden lg:block">
+                <span class="font-label-sm text-label-sm text-on-surface-variant block">Estimated Value</span>
+                <span class="font-headline-sm text-headline-sm text-on-surface font-bold">{{ l.estimated_value or 'High Value Deal' }}</span>
+              </div>
+              <a href="/app" class="w-full lg:w-auto px-space-lg py-2.5 bg-primary hover:bg-[#1b4484] text-white rounded-lg font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-space-xs">
+                <span>View & Claim Deal</span>
+                <span class="material-symbols-outlined text-[18px]">send</span>
+              </a>
+            </div>
+
           </div>
-
-          <h3 class="text-xl font-extrabold text-white">Zero Joining Fee</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-            Join verified profession networks during early rollout and connect directly with vetted business owners.
-          </p>
-
-          <div class="mt-6 p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
-            <div class="text-3xl font-black text-brand-400">₹0 <span class="text-xs font-medium text-slate-400">joining fee</span></div>
-            <div class="text-[11px] text-slate-400 mt-1">Direct peer exchange • Official WhatsApp access</div>
-          </div>
-
-          <ul class="mt-6 space-y-2.5 text-xs text-slate-300 border-t border-slate-800/80 pt-6">
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-brand-400 shrink-0"></i>
-              <span>Official WhatsApp community access</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-brand-400 shrink-0"></i>
-              <span>Post & claim verified peer leads</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-brand-400 shrink-0"></i>
-              <span>Direct WhatsApp contact handoff</span>
-            </li>
-          </ul>
         </div>
+        {% endfor %}
+      {% endif %}
 
-        <a href="/onboard" class="mt-8 w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-xs text-center transition block shadow-lg shadow-brand-500/20">
-          Join Network &rarr;
-        </a>
+      <!-- Stitch Curated Opportunity 1 -->
+      <div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+          <div class="flex items-start gap-space-md">
+            <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-[26px]">domain</span>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-space-xs mb-1">
+                <span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase font-semibold">Commercial Real Estate</span>
+                <span class="px-space-xs py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">monetization_on</span> Referral Bounty: ₹85,000
+                </span>
+                <span class="font-data-mono text-data-mono text-on-surface-variant">Posted 22m ago</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">
+                Corporate industrial space lease mandate required in Gurugram CyberCity (18,000 sq ft)
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Client multinational logistics company expanding NCR operations. Requires verified commercial builder or Grade-A broker with direct mandate.
+              </p>
+              <div class="flex items-center gap-space-md mt-space-sm">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary text-[16px]">business</span>
+                  <span class="font-body-sm text-body-sm text-on-surface font-medium">VeriProp NCR Advisory</span>
+                  <span class="material-symbols-outlined text-tertiary text-[14px]">verified</span>
+                </div>
+                <span class="text-on-surface-variant/40">·</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Trust Score: <strong class="text-primary font-semibold">99.4/100</strong></span>
+                <span class="text-on-surface-variant/40">·</span>
+                <span class="font-body-sm text-body-sm text-[#1A7F48] font-medium flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">lock</span> Client KYC Audited
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-xs shrink-0 pt-space-sm lg:pt-0">
+            <div class="text-right hidden lg:block">
+              <span class="font-label-sm text-label-sm text-on-surface-variant block">Deal Volume</span>
+              <span class="font-headline-sm text-headline-sm text-on-surface font-bold">₹1.2 Cr Annual Lease</span>
+            </div>
+            <a href="/app" class="w-full lg:w-auto px-space-lg py-2.5 bg-primary hover:bg-[#1b4484] text-white rounded-lg font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-space-xs">
+              <span>Submit Referral / Pitch</span>
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </a>
+          </div>
+        </div>
       </div>
 
-
-      <!-- Pillar 2: Deal-Based Referral Splits -->
-      <div class="p-8 rounded-3xl glass-card border border-emerald-500/30 hover:border-emerald-400 flex flex-col justify-between transition bg-gradient-to-b from-emerald-950/20 to-slate-900/70 shadow-xl">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Pillar 2 • Closed Deals</span>
-            <span class="text-[10px] uppercase font-extrabold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Success-Based</span>
+      <!-- Stitch Curated Opportunity 2 -->
+      <div class="p-space-lg bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+          <div class="flex items-start gap-space-md">
+            <div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-[26px]">code</span>
+            </div>
+            <div class="flex flex-col">
+              <div class="flex flex-wrap items-center gap-space-xs mb-1">
+                <span class="px-space-xs py-0.5 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm uppercase font-semibold">IT & Software</span>
+                <span class="px-space-xs py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">handshake</span> Finder Fee: 10%
+                </span>
+                <span class="font-data-mono text-data-mono text-on-surface-variant">Posted 1h ago</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface font-semibold">
+                Full-stack custom ERP & CRM software implementation for automotive distributor
+              </h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Tier-1 automotive parts dealer seeking vetted software development agency for billing, inventory management, and multi-warehouse sync.
+              </p>
+              <div class="flex items-center gap-space-md mt-space-sm">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary text-[16px]">business</span>
+                  <span class="font-body-sm text-body-sm text-on-surface font-medium">Autocore Systems</span>
+                  <span class="material-symbols-outlined text-tertiary text-[14px]">verified</span>
+                </div>
+                <span class="text-on-surface-variant/40">·</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">Budget: <strong class="text-primary font-semibold">₹15 Lakhs</strong></span>
+                <span class="text-on-surface-variant/40">·</span>
+                <span class="font-body-sm text-body-sm text-[#1A7F48] font-medium flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">lock</span> Pre-Screened RFP
+                </span>
+              </div>
+            </div>
           </div>
 
-          <h3 class="text-xl font-extrabold text-white">Deal-Based Success Splits</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-            When you pass a lead or claim one that converts into revenue, you and your verified partner share the agreed referral cut.
-          </p>
-
-          <div class="mt-6 p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
-            <div class="text-3xl font-black text-emerald-400">10-20% <span class="text-xs font-medium text-slate-400">peer split</span></div>
-            <div class="text-[11px] text-slate-400 mt-1">Paid only when client deal closes</div>
+          <div class="flex lg:flex-col items-center lg:items-end justify-between gap-space-xs shrink-0 pt-space-sm lg:pt-0">
+            <div class="text-right hidden lg:block">
+              <span class="font-label-sm text-label-sm text-on-surface-variant block">Deal Volume</span>
+              <span class="font-headline-sm text-headline-sm text-on-surface font-bold">₹15,00,000</span>
+            </div>
+            <a href="/app" class="w-full lg:w-auto px-space-lg py-2.5 bg-primary hover:bg-[#1b4484] text-white rounded-lg font-label-md text-label-md transition-colors shadow-sm flex items-center justify-center gap-space-xs">
+              <span>Submit Referral / Pitch</span>
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </a>
           </div>
-
-          <ul class="mt-6 space-y-2.5 text-xs text-slate-300 border-t border-slate-800/80 pt-6">
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span>Clear referral percentages agreed upfront</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span>High-trust peer accountability</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-              <span>Monetize leads you cannot fulfill yourself</span>
-            </li>
-          </ul>
         </div>
-
-        <a href="/app" class="mt-8 w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs text-center transition block">
-          View Open Peer Leads &rarr;
-        </a>
       </div>
 
-      <!-- Pillar 3: Executive Concierge Solutions (B2B2C) -->
-      <div class="p-8 rounded-3xl glass-card border border-teal-500/30 hover:border-teal-400 flex flex-col justify-between transition bg-gradient-to-b from-teal-950/20 to-slate-900/70 shadow-xl">
-        <div>
-          <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Pillar 3 • Client Services</span>
-            <span class="text-[10px] uppercase font-extrabold px-2.5 py-0.5 rounded bg-teal-500/20 text-teal-300">Executive Concierge</span>
-          </div>
+    </div>
 
-          <h3 class="text-xl font-extrabold text-white">Direct Client Solutions</h3>
-          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-            For individuals and businesses needing verified NCR Real Estate, Tour Packages, Tech Dev, or Legal counsel fulfilled directly.
-          </p>
-
-          <div class="mt-6 p-4 rounded-2xl bg-slate-950/90 border border-slate-800">
-            <div class="text-3xl font-black text-teal-400">Direct <span class="text-xs font-medium text-slate-400">fulfillment</span></div>
-            <div class="text-[11px] text-slate-400 mt-1">Priority oversight & verified providers</div>
-          </div>
-
-          <ul class="mt-6 space-y-2.5 text-xs text-slate-300 border-t border-slate-800/80 pt-6">
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0"></i>
-              <span>No middleman scams or spammers</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0"></i>
-              <span>Fast verified relationship manager response</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <i data-lucide="check-circle" class="w-4 h-4 text-teal-400 shrink-0"></i>
-              <span>End-to-end satisfaction guarantee</span>
-            </li>
-          </ul>
-        </div>
-
-
-        <a href="#services" class="mt-8 w-full py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs text-center transition block shadow-lg shadow-teal-500/20">
-          Request a Solution &rarr;
-        </a>
-      </div>
-
+    <!-- View All Button -->
+    <div class="mt-space-xl text-center">
+      <a href="/app" class="inline-flex items-center gap-2 px-space-xl py-3 rounded-lg bg-primary hover:bg-[#1b4484] text-white font-label-md text-label-md shadow-sm transition">
+        <span>Explore All Open Deals on Exchange</span>
+        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+      </a>
     </div>
 
   </div>
 </section>
 
-<!-- Bottom Tagline & Final CTA Banner -->
-<section class="py-20 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 border-t border-slate-800 text-center">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6">
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 text-brand-400 text-xs font-bold uppercase tracking-wider border border-brand-500/20 mb-4">
-      <i data-lucide="network" class="w-3.5 h-3.5"></i>
-      <span>Whatever You Need, We're Connected</span>
+<!-- ==========================================
+     SECTION 4: MEMBER TESTIMONIALS & TRUST
+     ========================================== -->
+<section class="w-full bg-surface py-space-2xl">
+  <div class="max-w-[1360px] mx-auto px-gutter">
+    
+    <!-- Section Head -->
+    <div class="text-center max-w-2xl mx-auto mb-space-2xl">
+      <div class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-widest mb-space-2xs">Proven Track Record</div>
+      <h2 class="font-headline-xl text-headline-xl text-on-surface font-extrabold">Institutional Trust, Measurable Returns</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">Discover how elite specialists and mid-market enterprises turn mutual trust into sustained revenue pipeline.</p>
     </div>
-    <h2 class="text-3xl sm:text-5xl font-extrabold text-white">
-      Connect More. Earn More.
-    </h2>
-    <p class="mt-4 text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
-      Turn every unserviceable inquiry into guaranteed referral commission. Join NCR's most trusted peer-to-peer business exchange today with 100% free lifetime membership.
+
+    <!-- Dual High-Impact Case Study Cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-space-xl">
+      
+      <!-- Case Study 1 -->
+      <div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-md flex flex-col justify-between border border-[rgba(16,42,69,0.06)]">
+        <div class="flex flex-col gap-space-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <img class="w-14 h-14 rounded-full object-cover shadow-sm" alt="Marcus Vance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtENNaaIxfaTo6x6-KQgnbbaWAHmBqoDd-kZDz8lwPUviniEzdIaXO-S9L0XnnbR9mqA3D-SP1byZo30ogen_iAmaZW5LAiHHpukOKTKbGbuPWQuRU-VCouMWwg57fjqV4YiEexKPdo4iKIORxK66Fdg7lG3YPDaY_v3pw09zRJgG_6jd7qCUbaOCOc4PZObNW98r9-T422IU3HR6vbkDzKnf0l8B7NnpmPa6bZmU"/>
+              <div>
+                <div class="flex items-center gap-space-xs">
+                  <span class="font-headline-sm text-headline-sm text-on-surface font-bold">Marcus Vance, Esq.</span>
+                  <span class="material-symbols-outlined text-tertiary text-[18px]">verified</span>
+                </div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant">Senior Tax Partner · Vance Advisory Legal Group</div>
+              </div>
+            </div>
+            <div class="px-space-sm py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-data-mono text-data-mono font-bold">
+              12 Closes / 100% Retainer
+            </div>
+          </div>
+
+          <p class="font-body-lg text-body-lg text-on-surface italic leading-relaxed">
+            “In traditional business networks, referrals are unstructured and often fizzle out in email threads. TrustHub’s audited protocol let me close 12 verified client transactions this year alone. When another pro introduces a client here, both sides have reputational stake. There is zero unqualified noise.”
+          </p>
+        </div>
+
+        <div class="mt-space-xl pt-space-md bg-surface-container-low p-space-md rounded-lg grid grid-cols-3 gap-space-sm text-center">
+          <div>
+            <div class="font-headline-sm text-headline-sm text-primary font-bold">12 Deals</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Closed Intros</div>
+          </div>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-[#1A7F48] font-bold">₹34 Lakhs+</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">New Fee Revenue</div>
+          </div>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-tertiary font-bold">99.8%</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Client Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Case Study 2 -->
+      <div class="p-space-xl bg-surface-container-lowest rounded-xl shadow-md flex flex-col justify-between border border-[rgba(16,42,69,0.06)]">
+        <div class="flex flex-col gap-space-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-space-sm">
+              <img class="w-14 h-14 rounded-full object-cover shadow-sm" alt="Elena Rostova" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUD4pFAR4QsMIXZSVBL3BCk7fzkRV-UuBEwkedSB3P3liG1IvYbwYtLPzsHaUAujT1l3wggWLSYP9nuxHz8RugEiA0U-sqUcRP4pM37Avt6RCETHLv_12ij6yIag2yZseruGkRQ-lI8GuH-P_hbpiLVtjY3QYyWXiQfhEBN8MU4GnxhFZS1E4l-ksp987OmY-hnDWGecHLmQSbTPV1q5k0tJ0Au-9LgCA7Ua2RI9E"/>
+              <div>
+                <div class="flex items-center gap-space-xs">
+                  <span class="font-headline-sm text-headline-sm text-on-surface font-bold">Elena Rostova</span>
+                  <span class="material-symbols-outlined text-tertiary text-[18px]">verified</span>
+                </div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant">VP Procurement · OmniSupply Logistics</div>
+              </div>
+            </div>
+            <div class="px-space-sm py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed font-data-mono text-data-mono font-bold">
+              3 Tier-1 Partners
+            </div>
+          </div>
+
+          <p class="font-body-lg text-body-lg text-on-surface italic leading-relaxed">
+            “We needed specialized commercial freight carriers in North India with verified insurance bonds. Cold bids were a nightmare of false claims. Inside TrustHub’s Hub, we secured 3 vetted tier-1 supply partners within 9 days. The verification standards saved us weeks of audit cycles.”
+          </p>
+        </div>
+
+        <div class="mt-space-xl pt-space-md bg-surface-container-low p-space-md rounded-lg grid grid-cols-3 gap-space-sm text-center">
+          <div>
+            <div class="font-headline-sm text-headline-sm text-primary font-bold">3 Partners</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Procured</div>
+          </div>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-[#1A7F48] font-bold">9 Days</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Time-to-Contract</div>
+          </div>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-tertiary font-bold">₹1.8 Cr</div>
+            <div class="font-label-sm text-label-sm text-on-surface-variant">Annualized Spend</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Trust Credentials Logo Ribbon -->
+    <div class="mt-space-2xl pt-space-xl flex flex-wrap items-center justify-between gap-space-lg opacity-85 border-t border-[rgba(16,42,69,0.08)]">
+      <div class="flex items-center gap-space-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[24px] text-primary">verified</span>
+        <span class="font-label-md text-label-md font-semibold">100% Identity & License Audited</span>
+      </div>
+      <div class="flex items-center gap-space-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[24px] text-[#1A7F48]">lock</span>
+        <span class="font-label-md text-label-md font-semibold">Protected Referral Settlement</span>
+      </div>
+      <div class="flex items-center gap-space-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[24px] text-tertiary">shield</span>
+        <span class="font-label-md text-label-md font-semibold">Founder Assisted Resolution</span>
+      </div>
+      <div class="flex items-center gap-space-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[24px] text-secondary">block</span>
+        <span class="font-label-md text-label-md font-semibold">Zero-Spam Policy</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==========================================
+     SECTION 5: BOTTOM CONVERSION CTA BANNER
+     ========================================== -->
+<section class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-space-2xl relative overflow-hidden">
+  <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-tertiary-fixed/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="max-w-[1360px] mx-auto px-gutter relative z-10">
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-space-xl">
+      
+      <div class="max-w-2xl flex flex-col gap-space-sm text-center lg:text-left">
+        <div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded bg-on-primary/10 self-center lg:self-start">
+          <span class="material-symbols-outlined text-[16px] text-tertiary-fixed">stars</span>
+          <span class="font-label-sm text-label-sm font-semibold text-primary-fixed uppercase tracking-wider">Fast-Track Early Verification</span>
+        </div>
+        <h2 class="font-display-hero text-display-hero text-on-primary tracking-tight font-extrabold">
+          Ready to Build High-Trust Business Connections?
+        </h2>
+        <p class="font-body-lg text-body-lg text-on-primary-container">
+          Join 48,200+ verified professionals and enterprises trading validated referrals across 15 industries. Start exchanging in less than 3 minutes.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-space-md w-full sm:w-auto shrink-0">
+        <a href="/onboard" class="w-full sm:w-auto px-space-xl py-3.5 bg-surface-container-lowest hover:bg-surface-container text-primary rounded-lg font-label-md text-label-md font-bold transition-all shadow-md text-center">
+          Create Free Profile
+        </a>
+        <a href="https://wa.me/918529171368" target="_blank" class="w-full sm:w-auto px-space-xl py-3.5 bg-on-primary/15 hover:bg-on-primary/25 text-on-primary rounded-lg font-label-md text-label-md font-semibold transition-all text-center flex items-center justify-center gap-space-xs">
+          <span class="material-symbols-outlined text-[18px]">chat</span>
+          <span>Contact WhatsApp Desk</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Direct Services Inquiry Modal (For Client Solutions) -->
+<div x-show="serviceModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div @click.away="serviceModal = false" class="max-w-md w-full p-6 rounded-2xl bg-surface-container-lowest border border-[rgba(16,42,69,0.12)] shadow-2xl space-y-4">
+    <div class="flex items-center justify-between border-b border-[rgba(16,42,69,0.08)] pb-3">
+      <div>
+        <span class="text-[11px] uppercase font-bold text-primary tracking-wider">TrustHub Priority Concierge</span>
+        <h3 class="text-base font-bold text-on-surface" x-text="activeServiceName"></h3>
+      </div>
+      <button @click="serviceModal = false" class="text-on-surface-variant hover:text-on-surface text-lg">&times;</button>
+    </div>
+
+    <p class="text-xs text-on-surface-variant">
+      Fill in your requirement below. Our Executive Priority Desk will connect you directly with a verified lead partner within 2 hours.
     </p>
-    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="/onboard" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-emerald-500/20 transition flex items-center justify-center gap-2">
-        <i data-lucide="zap" class="w-4 h-4"></i>
-        <span>Join Your Circle (100% Free Lifetime)</span>
-      </a>
-      <a href="#services" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
-        <span>Explore Direct Services</span> &rarr;
-      </a>
-    </div>
+
+    <form action="/cross-referral" method="POST" class="space-y-3">
+      <input type="hidden" name="target_service" :value="activeServiceName">
+      <div>
+        <label class="block text-xs font-semibold text-on-surface mb-1">Your Name:</label>
+        <input type="text" name="user_name" required placeholder="Full Name" class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface mb-1">Your WhatsApp Number:</label>
+        <input type="tel" name="user_phone" required placeholder="e.g. 9811XXXXXX" class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface mb-1">Requirement Details:</label>
+        <textarea name="requirement_details" rows="3" required placeholder="Tell us what you are looking for..." class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg p-3 text-xs text-on-surface focus:outline-none focus:border-primary"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-on-surface mb-1">Approximate Budget (Optional):</label>
+        <input type="text" name="budget_range" placeholder="e.g. ₹2 Cr / ₹1.5 Lakhs / ₹40,000" class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary">
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-lg bg-primary hover:bg-[#1b4484] text-white font-bold text-xs shadow transition flex items-center justify-center gap-1.5">
+        <span class="material-symbols-outlined text-[16px]">send</span>
+        <span>Submit Requirement to Priority Desk</span>
+      </button>
+    </form>
   </div>
-</section>
+</div>
+
+</div>
+
+<!-- Role Switcher Script -->
+<script>
+  const roleConfig = {
+    customer: {
+      heading: 'Find Vetted Specialists with Staked Performance',
+      subtext: 'Browse audited firms, post confidential RFPs, and access verified institutional providers.',
+      cta: 'Explore Vetted Pros',
+      href: '/app',
+      icon: 'search_check'
+    },
+    pro: {
+      heading: 'Monetize Your Network & Receive Verified Inbounds',
+      subtext: 'Stake reputation, receive audited client requirements, and earn formalized referral bounties.',
+      cta: 'Join as Professional',
+      href: '/onboard',
+      icon: 'handshake'
+    },
+    business: {
+      heading: 'Discover Reliable B2B Suppliers & Strategic Partners',
+      subtext: 'Source pre-vetted vendors, expand procurement channels, and trade strategic B2B introductions.',
+      cta: 'Discover Partners',
+      href: '/onboard',
+      icon: 'storefront'
+    }
+  };
+
+  function setRole(role) {
+    const roles = ['customer', 'pro', 'business'];
+    roles.forEach(r => {
+      const btn = document.getElementById('tab-' + r);
+      if (btn) {
+        if (r === role) {
+          btn.className = 'role-btn py-2.5 px-space-sm rounded-lg font-label-md text-label-md transition-all bg-surface-container-lowest text-primary shadow-sm font-semibold';
+        } else {
+          btn.className = 'role-btn py-2.5 px-space-sm rounded-lg font-label-md text-label-md transition-all text-on-surface-variant hover:text-on-surface';
+        }
+      }
+    });
+
+    const data = roleConfig[role];
+    if (data) {
+      document.getElementById('role-heading').textContent = data.heading;
+      document.getElementById('role-subtext').textContent = data.subtext;
+      const ctaBtn = document.getElementById('role-primary-cta');
+      if (ctaBtn) {
+        ctaBtn.textContent = data.cta;
+        ctaBtn.setAttribute('href', data.href);
+      }
+      document.getElementById('role-icon-box').innerHTML = '<span class="material-symbols-outlined text-[24px]">' + data.icon + '</span>';
+    }
+  }
+</script>
 {% endblock %}

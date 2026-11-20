@@ -56,9 +56,11 @@ def get_current_user(request: Request):
 async def home_page(request: Request):
     groups = models.get_all_active_groups()
     current_user = get_current_user(request)
+    featured_leads = models.get_featured_leads(3)
     return templates.TemplateResponse(request=request, name="index.html", context={
         "groups": groups,
-        "current_user": current_user
+        "current_user": current_user,
+        "featured_leads": featured_leads
     })
 
 # 2. Dedicated Onboard Page

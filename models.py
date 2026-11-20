@@ -126,6 +126,22 @@ def get_lead_by_id(lead_id: int):
     conn.close()
     return dict(lead) if lead else None
 
+def get_featured_leads(limit: int = 3):
+    conn = get_db_connection()
+    leads = conn.execute("""
+    SELECT l.*, u.full_name as author_name, u.whatsapp_number as author_whatsapp,
+           u.business_name as author_business, u.city_area as author_city,
+           g.name as group_name
+    FROM leads l
+    JOIN users u ON l.author_id = u.id
+    JOIN vertical_groups g ON l.group_id = g.id
+    WHERE l.status IN ('open', 'claimed')
+    ORDER BY l.id DESC
+    LIMIT ?
+    """, (limit,)).fetchall()
+    conn.close()
+    return [dict(l) for l in leads]
+
 def get_pending_leads():
     conn = get_db_connection()
     leads = conn.execute("""
