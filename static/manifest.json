@@ -4,8 +4,8 @@
   "description": "TrustHub Networking connects verified B2B peer referral circles and direct B2B2C business solutions.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#16a34a",
+  "background_color": "#ffffff",
+  "theme_color": "#003f8a",
   "orientation": "portrait-primary",
   "icons": [
     {
