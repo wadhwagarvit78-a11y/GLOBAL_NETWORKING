@@ -146,6 +146,14 @@ async def b2b_redirect():
 async def b2b2c_redirect():
     return RedirectResponse(url="/app?mode=b2b2c", status_code=302)
 
+# Client Solutions Industry Directory
+@app.get("/client-solutions", response_class=HTMLResponse)
+async def client_solutions_page(request: Request):
+    current_user = get_current_user(request)
+    return templates.TemplateResponse(request=request, name="client_solutions.html", context={
+        "current_user": current_user
+    })
+
 # 5. Post Lead
 @app.get("/post-lead", response_class=HTMLResponse)
 async def post_lead_page(request: Request):

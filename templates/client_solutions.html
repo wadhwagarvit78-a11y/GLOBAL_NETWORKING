@@ -1,0 +1,322 @@
+{% extends "layout.html" %}
+
+{% block title %}TrustHub — Client Solutions & Industry Directory{% endblock %}
+
+{% block content %}
+<div x-data="{ serviceModal: false, activeServiceName: 'Custom Client Requirement' }">
+
+<section class="bg-surface-container-lowest border-b border-outline-variant/50">
+  <div class="max-w-[1360px] mx-auto px-gutter py-space-xl">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm font-body-sm text-on-surface-variant mb-4">
+      <a class="hover:text-primary transition-colors" href="/">TrustHub</a>
+      <span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+      <a class="hover:text-primary transition-colors" href="/client-solutions">Client Solutions</a>
+      <span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+      <span class="text-on-surface font-medium">Industry Directory</span>
+    </nav>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-primary-fixed/60 text-primary px-3 py-1 rounded-full text-label-sm font-label-sm mb-3">
+          <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+          <span>CLIENT SOLUTIONS • ESCROW-PROTECTED DIRECTORY</span>
+        </div>
+        <h1 class="font-display-hero text-display-hero-mobile sm:text-display-hero text-on-surface mb-2.5">Client Solutions — Choose Your Industry</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">Connect directly with verified service providers, regional specialists, and escrow-protected partners across India.</p>
+      </div>
+      <div class="flex items-center gap-4 bg-surface-container-low border border-outline-variant/60 rounded-xl px-4 py-3 shrink-0">
+        <div class="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span></div>
+        <div>
+          <div class="font-headline-sm text-headline-sm text-on-surface">100% KYB Screened</div>
+          <div class="font-body-sm text-body-sm text-on-surface-variant">Zero cold outreach • Direct mandates</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-low border border-outline-variant/60 rounded-xl p-3 flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+      <div class="relative flex-1 min-w-[260px]">
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+        <input class="w-full h-10 pl-10 pr-4 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all" id="industrySearch" placeholder="Search industry, service, or region..." type="text">
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5" id="regionFilters">
+        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md transition-colors duration-150 bg-primary-container text-on-primary" data-region="all" type="button">All Regions</button>
+        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md hover:border-primary-container hover:text-primary transition-colors duration-150 bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70" data-region="north" type="button">North India</button>
+        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70 hover:border-primary-container hover:text-primary transition-colors duration-150" data-region="south" type="button">South India</button>
+        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70 hover:border-primary-container hover:text-primary transition-colors duration-150" data-region="west" type="button">West India (GJ / MH / RJ)</button>
+        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70 hover:border-primary-container hover:text-primary transition-colors duration-150" data-region="pan" type="button">PAN India</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="max-w-[1360px] mx-auto px-gutter py-space-xl">
+  <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-2">
+      <h2 class="font-headline-lg text-headline-lg text-on-surface">Verified Industry Hubs</h2>
+      <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm" id="visibleCount">10 Hubs</span>
+    </div>
+    <div class="text-body-sm font-body-sm text-on-surface-variant hidden sm:block">Select an industry hub to view vetted partners or post a direct requirement</div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="industryGrid">
+
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="north">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">landscape</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">North India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>340+ Partners</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tourism — North India</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Himalayan &amp; heritage circuits covering Himachal, Uttarakhand, Kashmir, Ladakh, and the Delhi-Agra golden triangle.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Himachal &amp; Ladakh</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Uttarakhand</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Delhi-Agra</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Tourism" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Tourism — North India'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="south">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">temple_hindu</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">South India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>290+ Partners</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tourism — South India</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Backwaters, hill stations &amp; temple trails across Kerala, Karnataka, Tamil Nadu, and Coorg with vetted regional DMCs.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Kerala Backwaters</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Coorg &amp; Karnataka</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Tamil Nadu</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Tourism" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Tourism — South India'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="west">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">fort</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">GJ / MH / RJ</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>410+ Partners</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tourism — Gujarat, Maharashtra &amp; Rajasthan</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Heritage palaces, coastal &amp; desert circuits, <strong class="font-semibold text-on-surface">including local Transporters &amp; Hotels</strong> in GJ, MH &amp; RJ.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Local Transporters</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Hotels &amp; Resorts</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Desert &amp; Coastal</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Tourism" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Tourism — Gujarat, Maharashtra & Rajasthan'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">directions_bus</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>520+ Fleets</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Transport &amp; Fleet Services</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Verified Car Rentals, Outstation Cabs, and Tempo Travellers for Group Departures and corporate mobility.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Car Rentals</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Outstation Cabs</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Tempo Travellers</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Transport+%26+Fleet+Services" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Transport & Fleet Services'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">apartment</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>480+ Advisors</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Real Estate</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Commercial &amp; residential advisory, corporate leasing, and verified property mandates with RERA-compliant partners.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Commercial Leasing</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Residential</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Asset Mandates</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Real+Estate" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Real Estate'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">gavel</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>310+ Firms</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Lawyer &amp; Legal Services</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Corporate counsel, property documentation, regulatory compliance, and commercial dispute resolution.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Corporate Counsel</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Property Docs</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Compliance</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Lawyer+%26+Legal+Services" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Lawyer & Legal Services'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">code</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>615+ Agencies</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Web Development (Websites &amp; Apps)</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Custom websites, e-commerce platforms, enterprise SaaS engineering, mobile apps, and UI/UX design systems.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Custom Websites</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">SaaS &amp; Apps</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">UI/UX</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Web+Development" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Web Development (Websites & Apps)'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">event_available</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>275+ Planners</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Event Management</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Corporate conferences, destination weddings, trade exhibitions, and turnkey stage &amp; AV production.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Conferences</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Exhibitions</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Turnkey Production</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Event+Management" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Event Management'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">restaurant</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>230+ Caterers</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Catering &amp; Hospitality</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Corporate catering, large-scale gala events, executive cafeterias, and curated fine-dining hospitality services.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Corporate Catering</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Large Events</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Curated Dining</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Catering+%26+Hospitality" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Catering & Hospitality'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
+      <div>
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">precision_manufacturing</span></div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>390+ OEMs</span>
+          </div>
+        </div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Manufacturing</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Verified industrial suppliers, OEMs, contract manufacturing units, and bulk B2B sourcing with quality assurance.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Industrial OEMs</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Contract Mfg</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Bulk Sourcing</span></div>
+      </div>
+      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+        <a href="/app?search=Manufacturing" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Manufacturing'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="hidden bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-10 text-center mt-6" id="emptyState">
+    <span class="material-symbols-outlined text-[36px] text-outline mb-2">search_off</span>
+    <h3 class="font-headline-md text-headline-md text-on-surface mb-1">No matching industry hubs found</h3>
+    <p class="font-body-md text-body-md text-on-surface-variant mb-4">Try adjusting your search query or selecting "All Regions".</p>
+    <button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary text-label-md font-label-md hover:bg-primary transition-colors" id="resetFiltersBtn" type="button">Reset Filters</button>
+  </div>
+</section>
+
+<section class="max-w-[1360px] mx-auto px-gutter pb-space-2xl">
+  <div class="bg-primary text-on-primary rounded-xl p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-1.5 text-primary-fixed text-label-sm font-label-sm mb-2"><span class="material-symbols-outlined text-[16px]">support_agent</span><span>DEDICATED CONCIERGE MATCHING</span></div>
+      <h2 class="font-headline-xl text-headline-xl text-on-primary mb-1.5">Can't find your exact requirement?</h2>
+      <p class="font-body-md text-body-md text-on-primary-container">Submit a custom mandate and our protocol team will match you with 3 KYB-verified specialists within 24 hours.</p>
+    </div>
+    <button @click="activeServiceName = 'Custom Client Requirement'; serviceModal = true" class="shrink-0 inline-flex items-center gap-2 bg-surface-container-lowest text-primary hover:bg-primary-fixed font-label-md text-label-md font-semibold px-5 py-3 rounded-lg transition-colors duration-150 shadow-sm" type="button">
+      <span>Post Custom Client Requirement</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+    </button>
+  </div>
+</section>
+
+<!-- Requirement Modal -->
+<div x-show="serviceModal" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+  <div @click.away="serviceModal = false" class="max-w-md w-full p-6 rounded-2xl bg-surface-container-lowest border border-[rgba(16,42,69,0.12)] shadow-2xl space-y-4">
+    <div class="flex items-center justify-between border-b border-[rgba(16,42,69,0.08)] pb-3">
+      <div>
+        <span class="text-[11px] uppercase font-bold text-primary tracking-wider">TrustHub Priority Concierge</span>
+        <h3 class="text-base font-bold text-on-surface" x-text="activeServiceName"></h3>
+      </div>
+      <button @click="serviceModal = false" class="text-on-surface-variant hover:text-on-surface text-lg">&times;</button>
+    </div>
+    <p class="text-xs text-on-surface-variant">Fill in your requirement below. Our Executive Priority Desk will connect you directly with a verified partner within 2 hours.</p>
+    <form action="/cross-referral" method="POST" class="space-y-3">
+      <input type="hidden" name="target_service" :value="activeServiceName">
+      <div><label class="block text-xs font-semibold text-on-surface mb-1">Your Name:</label><input type="text" name="user_name" required placeholder="Full Name" class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary"></div>
+      <div><label class="block text-xs font-semibold text-on-surface mb-1">Your WhatsApp Number:</label><input type="tel" name="user_phone" required placeholder="e.g. 9811XXXXXX" class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary"></div>
+      <div><label class="block text-xs font-semibold text-on-surface mb-1">Requirement Details:</label><textarea name="requirement_details" rows="3" required placeholder="Tell us what you are looking for..." class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg p-3 text-xs text-on-surface focus:outline-none focus:border-primary"></textarea></div>
+      <div><label class="block text-xs font-semibold text-on-surface mb-1">Approximate Budget (Optional):</label><input type="text" name="budget_range" placeholder="e.g. ₹2 Cr / ₹1.5 Lakhs / ₹40,000" class="w-full bg-surface border border-[rgba(16,42,69,0.12)] rounded-lg px-3 py-2 text-xs text-on-surface focus:outline-none focus:border-primary"></div>
+      <button type="submit" class="w-full py-2.5 rounded-lg bg-primary hover:bg-[#1b4484] text-white font-bold text-xs shadow transition flex items-center justify-center gap-1.5"><span class="material-symbols-outlined text-[16px]">send</span><span>Submit Requirement to Priority Desk</span></button>
+    </form>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function () {
+  const searchInput = document.getElementById('industrySearch');
+  const pills = document.querySelectorAll('.region-pill');
+  const cards = document.querySelectorAll('.industry-card');
+  const countEl = document.getElementById('visibleCount');
+  const empty = document.getElementById('emptyState');
+  let region = 'all';
+  function filter() {
+    const q = searchInput.value.trim().toLowerCase();
+    let n = 0;
+    cards.forEach(c => {
+      const ok = (region === 'all' || c.dataset.region === region) && (!q || c.innerText.toLowerCase().includes(q));
+      c.classList.toggle('hidden', !ok);
+      if (ok) n++;
+    });
+    countEl.textContent = n === 1 ? '1 Hub' : n + ' Hubs';
+    empty.classList.toggle('hidden', n !== 0);
+  }
+  pills.forEach(p => p.addEventListener('click', () => {
+    region = p.dataset.region;
+    pills.forEach(x => {
+      x.classList.remove('bg-primary-container', 'text-on-primary');
+      x.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/70');
+    });
+    p.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/70');
+    p.classList.add('bg-primary-container', 'text-on-primary');
+    filter();
+  }));
+  searchInput.addEventListener('input', filter);
+  document.getElementById('resetFiltersBtn').addEventListener('click', () => { searchInput.value = ''; pills[0].click(); });
+})();
+</script>
+{% endblock %}

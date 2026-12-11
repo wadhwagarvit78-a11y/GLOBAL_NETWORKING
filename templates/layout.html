@@ -188,7 +188,11 @@
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           </a>
           <a href="/#how-it-works" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors py-space-sm">Protocol & Trust</a>
-          <a href="/#services" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors py-space-sm">Client Solutions</a>
+          {% if request.url.path == '/client-solutions' %}
+          <a href="/client-solutions" class="font-body-md text-body-md text-primary font-semibold border-b-2 border-primary py-space-sm">Client Solutions</a>
+          {% else %}
+          <a href="/client-solutions" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors py-space-sm">Client Solutions</a>
+          {% endif %}
         </nav>
       </div>
 
