@@ -39,10 +39,6 @@
       </div>
       <div class="flex flex-wrap items-center gap-1.5" id="regionFilters">
         <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md transition-colors duration-150 bg-primary-container text-on-primary" data-region="all" type="button">All Regions</button>
-        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md hover:border-primary-container hover:text-primary transition-colors duration-150 bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70" data-region="north" type="button">North India</button>
-        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70 hover:border-primary-container hover:text-primary transition-colors duration-150" data-region="south" type="button">South India</button>
-        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70 hover:border-primary-container hover:text-primary transition-colors duration-150" data-region="west" type="button">West India (GJ / MH / RJ)</button>
-        <button class="region-pill px-3.5 py-2 rounded-lg text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/70 hover:border-primary-container hover:text-primary transition-colors duration-150" data-region="pan" type="button">PAN India</button>
       </div>
     </div>
   </div>
@@ -52,65 +48,47 @@
   <div class="flex items-center justify-between mb-6">
     <div class="flex items-center gap-2">
       <h2 class="font-headline-lg text-headline-lg text-on-surface">Verified Industry Hubs</h2>
-      <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm" id="visibleCount">10 Hubs</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-label-sm" id="visibleCount">9 Hubs</span>
     </div>
     <div class="text-body-sm font-body-sm text-on-surface-variant hidden sm:block">Select an industry hub to view vetted partners or post a direct requirement</div>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="industryGrid">
 
-    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="north">
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
       <div>
         <div class="flex items-start justify-between gap-3 mb-4">
           <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">landscape</span></div>
           <div class="flex items-center gap-1.5">
-            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">North India</span>
-            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>340+ Partners</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>1,000+ Partners</span>
           </div>
         </div>
-        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tourism — North India</h3>
-        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Himalayan &amp; heritage circuits covering Himachal, Uttarakhand, Kashmir, Ladakh, and the Delhi-Agra golden triangle.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Himachal &amp; Ladakh</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Uttarakhand</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Delhi-Agra</span></div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tourism</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Himalayan, heritage, coastal and temple circuits across North India, South India, Gujarat, Maharashtra &amp; Rajasthan, with vetted DMCs, transporters and guides.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">North India</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">South India</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Gujarat &amp; Mumbai</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Rajasthan</span></div>
       </div>
       <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
         <a href="/client-solutions/tourism-north-india" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
-        <button @click="activeServiceName = 'Tourism — North India'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+        <button @click="activeServiceName = 'Tourism'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
       </div>
     </article>
-    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="south">
+    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
       <div>
         <div class="flex items-start justify-between gap-3 mb-4">
-          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">temple_hindu</span></div>
+          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">hotel</span></div>
           <div class="flex items-center gap-1.5">
-            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">South India</span>
-            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>290+ Partners</span>
+            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">PAN India</span>
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>600+ Hotels</span>
           </div>
         </div>
-        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tourism — South India</h3>
-        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Backwaters, hill stations &amp; temple trails across Kerala, Karnataka, Tamil Nadu, and Coorg with vetted regional DMCs.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Kerala Backwaters</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Coorg &amp; Karnataka</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Tamil Nadu</span></div>
+        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Hotel Booking</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Hotels, resorts and homestays across India. Post your stay requirement and get quotes from verified hotel partners.</p>
+        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Hotels &amp; Resorts</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Homestays</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Group Bookings</span></div>
       </div>
       <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
-        <a href="/app?search=Tourism" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
-        <button @click="activeServiceName = 'Tourism — South India'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
-      </div>
-    </article>
-    <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="west">
-      <div>
-        <div class="flex items-start justify-between gap-3 mb-4">
-          <div class="w-11 h-11 rounded-lg bg-primary-fixed/60 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[24px]">fort</span></div>
-          <div class="flex items-center gap-1.5">
-            <span class="px-2.5 py-1 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-label-sm">GJ / MH / RJ</span>
-            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-tertiary-fixed/60 text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span>410+ Partners</span>
-          </div>
-        </div>
-        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Tourism — Gujarat, Maharashtra &amp; Rajasthan</h3>
-        <p class="font-body-md text-body-md text-on-surface-variant mb-4">Heritage palaces, coastal &amp; desert circuits, <strong class="font-semibold text-on-surface">including local Transporters &amp; Hotels</strong> in GJ, MH &amp; RJ.</p>
-        <div class="flex flex-wrap gap-1.5 mb-5"><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Local Transporters</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Hotels &amp; Resorts</span><span class="px-2 py-0.5 rounded bg-surface-container-low text-on-secondary-container text-body-sm font-body-sm">Desert &amp; Coastal</span></div>
-      </div>
-      <div class="pt-4 border-t border-surface-container flex items-center justify-between gap-3">
-        <a href="/app?search=Tourism" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
-        <button @click="activeServiceName = 'Tourism — Gujarat, Maharashtra & Rajasthan'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
+        <a href="/app?search=Hotel" class="inline-flex items-center gap-1 text-label-md font-label-md text-primary hover:text-primary-container transition-colors"><span>Explore Services</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+        <button @click="activeServiceName = 'Hotel Booking'; serviceModal = true" class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary-fixed text-primary text-label-sm font-label-sm transition-colors" type="button">Post Requirement</button>
       </div>
     </article>
     <article class="industry-card bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-6 shadow-sm hover:border-primary-container hover:shadow-md transition-all duration-150 flex flex-col justify-between" data-region="pan">
