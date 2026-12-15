@@ -1,0 +1,477 @@
+{% extends "layout.html" %}
+
+{% block title %}TrustHub — Tourism North India | Client Solutions{% endblock %}
+
+{% block content %}
+<div class="max-w-[1360px] w-full mx-auto px-gutter py-space-lg">
+
+  <section class="mb-space-lg">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant mb-3 flex-wrap">
+      <a class="hover:text-primary transition-colors" href="/">TrustHub</a>
+      <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+      <a class="hover:text-primary transition-colors" href="/client-solutions">Client Solutions</a>
+      <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+      <span class="text-on-surface font-medium">Tourism — North India</span>
+    </nav>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="max-w-3xl">
+        <h1 class="font-headline-xl-mobile sm:font-headline-xl text-headline-xl-mobile sm:text-headline-xl text-on-surface mb-2">Tourism — North India</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">Vetted regional DMCs, Himalayan tour operators, and escrow-protected packages across Himachal, Ladakh, Uttarakhand, Kashmir, and Rajasthan &amp; the Delhi-Agra Golden Triangle.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tertiary-fixed/40 border border-tertiary-fixed-dim text-tertiary"><span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span><span class="font-label-sm text-label-sm">340+ Verified Partners</span></div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tertiary-fixed/40 border border-tertiary-fixed-dim text-tertiary"><span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">shield</span><span class="font-label-sm text-label-sm">100% KYB Screened</span></div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tertiary-fixed/40 border border-tertiary-fixed-dim text-tertiary"><span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">lock</span><span class="font-label-sm text-label-sm">Escrow-Protected Bookings</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-space-md mb-space-lg shadow-sm">
+    <div class="flex flex-wrap items-center gap-2 border-b border-surface-container pb-3 mb-4" id="service-tabs">
+      <button class="service-tab px-4 py-2 rounded-lg font-label-md text-label-md bg-primary-container text-on-primary transition-colors" data-tab="packages" type="button">Curated Packages</button>
+      <button class="service-tab px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-tab="dmcs" type="button">Verified DMCs &amp; Operators</button>
+      <button class="service-tab px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-tab="transport" type="button">Transport &amp; Tempo Travellers</button>
+      <button class="service-tab px-4 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-tab="custom" type="button">Custom Itinerary</button>
+    </div>
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="relative flex-1 max-w-md">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+        <input class="w-full h-10 pl-10 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="package-search" placeholder="Search destinations or packages (e.g., Sissu, Spiti, Kashmir)..." type="text">
+      </div>
+      <div class="flex flex-wrap items-center gap-2" id="region-filters">
+        <button class="region-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary text-on-primary transition-colors" data-region="all" type="button">All North India</button>
+        <button class="region-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-region="himachal" type="button">Himachal &amp; Manali</button>
+        <button class="region-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-region="ladakh-kashmir" type="button">Ladakh &amp; Kashmir</button>
+        <button class="region-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-region="uttarakhand" type="button">Uttarakhand</button>
+        <button class="region-pill px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" data-region="rajasthan" type="button">Rajasthan &amp; Golden Triangle</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-8">
+      <div id="tab-info" class="hidden mb-6 p-5 rounded-xl bg-primary-fixed/40 border border-primary-fixed-dim">
+        <h3 class="font-headline-sm text-headline-sm text-on-surface mb-1" id="tab-info-title"></h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-3" id="tab-info-text"></p>
+        <a href="#mandate" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors"><span>Request a Quote</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="packages-grid">
+
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="himachal" data-title="Manali, Sissu &amp; Kasol">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Manali, Sissu &amp; Kasol" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvpXC07UksV1LMHpPmjQSIxQq4jivXU8gMzlkX2gGqsC4k2nr4AQiRFfRtKbGmmtbUjR9XdrVGPKHrQsdQPGTh1RW_EsDg9zy_5xhsEuTrEuiY1wmRl0dBH3FT6MexnliQInBIDVIA3cstoAEBmKiU0WRFe76zGe293o_J-vPQGfa2ZPt3lap-719MROoQD6oD9ynxlqe4f6gl3p6jfqXk5TjsBbiyitCkxv2pRknRw0VLA6pIxTNT">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 5 Nights / 6 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (128 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Manali, Sissu &amp; Kasol</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Sissu</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Atal Tunnel</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹5,499 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Manali%2C%20Sissu%20%26%20Kasol%20%285%20Nights%20/%206%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Manali, Sissu &amp; Kasol', '5 Nights / 6 Days', '₹5,499 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="himachal" data-title="Manali, Sissu &amp; Kasol">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Manali, Sissu &amp; Kasol" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvpXC07UksV1LMHpPmjQSIxQq4jivXU8gMzlkX2gGqsC4k2nr4AQiRFfRtKbGmmtbUjR9XdrVGPKHrQsdQPGTh1RW_EsDg9zy_5xhsEuTrEuiY1wmRl0dBH3FT6MexnliQInBIDVIA3cstoAEBmKiU0WRFe76zGe293o_J-vPQGfa2ZPt3lap-719MROoQD6oD9ynxlqe4f6gl3p6jfqXk5TjsBbiyitCkxv2pRknRw0VLA6pIxTNT">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 4 Nights / 5 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (128 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Manali, Sissu &amp; Kasol</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Sissu Waterfall</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Atal Tunnel</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹4,499 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Manali%2C%20Sissu%20%26%20Kasol%20%284%20Nights%20/%205%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Manali, Sissu &amp; Kasol', '4 Nights / 5 Days', '₹4,499 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="himachal" data-title="Kasol-Kheerganga">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Kasol-Kheerganga" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4tddkWgK2lcC2OYmMm0cctY5emP65A-5ggDo4OvEPLRLzjJwqwqfTs3dsEQ0EoV73Ubjgy3xkPrcEOWfXKrbGC4FC76MUUxLt0Ko9Py7LZYOkvU6tVKSTywBtdyCIbjHdaKCCYfXAhxCZhQekriqFopwqnjnITU0B_u4McSfAkUAQYDsU6My1AkMdxVZ6gWUm9smdsSOLJOX6zpMKzhN5weuYsyMXAFFs-30UDQ2ZWTGEDiR3w45V">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 4 Nights / 5 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.8 (94 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Kasol-Kheerganga</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Stay in Kasol</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Guided Tour</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹4,999 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Kasol-Kheerganga%20%284%20Nights%20/%205%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Kasol-Kheerganga', '4 Nights / 5 Days', '₹4,999 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="rajasthan" data-title="Udaipur, Mount Abu">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Udaipur, Mount Abu" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfRTxKXX6II5FVJI9MWlwrt5kN8TFvM2QZSOM1ZQTRvpWp9qvGyvCixeGAZwsm6RjMmhn7L5ks6g5KhctKbMSLqewwkRNF5ppJJyspsWNWun4K8DxIUNIL_XGev3RNd76d2mRkQhUcZWsXWGOVFYNEsLBLQlXqzKwMRAnrVHSyMPGm9JjD-UIsVbpFne66dDiJdiAbH2Zf1SAyH0tm5PxNf6hxvbxKwYOqanZB_ZPMntdw-YZukm-h">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 5 Days / 4 Nights</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (112 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Udaipur, Mount Abu</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹5,999 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Udaipur%2C%20Mount%20Abu%20%285%20Days%20/%204%20Nights%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Udaipur, Mount Abu', '5 Days / 4 Nights', '₹5,999 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="uttarakhand" data-title="Chopta">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Chopta" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtXvyjHxfkf23ndJgWC6I9oEueZCw892MM2qHK5B9-vm6AEZ1TmHh8v1QLeCpCEQAUrm3t5VUZdIT3Rs1rAsj9xYfva_wMtzAsuR_5CkLoslDwdYc6NTGt5niNE5w3kqTPw77vE0BdfhCBKG-aWpbGaCZjJQigYoxa36dkCk3cz2L-wlgMV25W_OLJNbXdF4JR1qA5jRNu5UkfrvOiiXpl0IIcEzSyG-hYNfJ1qO70Ngz8SB4o6_nQ">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 5 Days / 4 Nights</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.8 (86 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Chopta</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tour guide included</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Departure from Delhi</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹3,999 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Chopta%20%285%20Days%20/%204%20Nights%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Chopta', '5 Days / 4 Nights', '₹3,999 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="ladakh-kashmir" data-title="Kashmir: Srinagar, Gulmarg &amp; Pahalgam">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Kashmir: Srinagar, Gulmarg &amp; Pahalgam" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6-sEMBwRKB9arwUxCmaurbCuPWcqRVARwj_Jlqf0vm6fCUclkg-uGBBNXXg1eyhqWSiI7F4N_IhnR2UJARARYv74DOwvpPRNT7Ot8hmi3BswBhCbwYTy4YQIRSghDjC-0H_qG837TSXx8GZMX8VVLTGEWITAnZwt98RYRDQQPv8sHoPFBabASVsrERgPgjW6XzBiyJ1C2H7WiYm2VSIztMOZDA93ZVDvQDPNlMTE">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 7 Days / 6 Nights</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (103 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Kashmir: Srinagar, Gulmarg &amp; Pahalgam</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Dal Lake Houseboat</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Gondola</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">All Meals</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹9,999 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Kashmir%3A%20Srinagar%2C%20Gulmarg%20%26%20Pahalgam%20%287%20Days%20/%206%20Nights%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Kashmir: Srinagar, Gulmarg &amp; Pahalgam', '7 Days / 6 Nights', '₹9,999 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="himachal" data-title="Jibhi, Tirthan &amp; Jalori Pass">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Jibhi, Tirthan &amp; Jalori Pass" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5RRRhLG2tipj4mFbbePpY5ZZp3a6Y1YhQotPA4xs-4pf16wO455IfrzcdX8D95z5okyNgDJzmLpihY3EYCeH0ZuV7VdQ5LlvPdP8nKYcTBsGslflD575FJ11ClHfULPS3bjzhodDzdDEvIlKUK1F_26ptIs6kABG9GZHPqWfeFspeWGx6p_YvNon5zNE6k0dxpKvveZIMqjGG4amnHRhTqeSIpr_o0nBiC68eFxHVoc4sSgYCDUIw">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 4 Nights / 5 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (115 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Jibhi, Tirthan &amp; Jalori Pass</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Jibhi</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tirthan Valley</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Jalori Pass</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹5,500 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Jibhi%2C%20Tirthan%20%26%20Jalori%20Pass%20%284%20Nights%20/%205%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Jibhi, Tirthan &amp; Jalori Pass', '4 Nights / 5 Days', '₹5,500 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="himachal" data-title="McLeodganj &amp; Triund">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="McLeodganj &amp; Triund" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2roNmQVuz6WrC5VghUPResbUIdWKqOlBJyBcC8fXxHPyQxCDmg2jvyBR5DxDbPqtxpMtmPPKq59vHM9bH1TEbSK2uAboJfqkAdEETdU-pTi2D_ngTeMmYsV61fEitcuuXXh4ADAKZ5Cjhjy5CXUgL4UvASR1-Ws-yV-jZbXfmKrxE2D6VdcdjVfNR2NjPUedCZhTTw-B1IepS6QxPdM7Sn0qAX-fxJuejGOKCEEk">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 4 Nights / 6 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (110 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">McLeodganj &amp; Triund</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">McLeodganj</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Triund Trek</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹5,499 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20McLeodganj%20%26%20Triund%20%284%20Nights%20/%206%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('McLeodganj &amp; Triund', '4 Nights / 6 Days', '₹5,499 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="rajasthan" data-title="Jaisalmer &amp; Longewala">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Jaisalmer &amp; Longewala" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNnhjot9wxLPWxFcl9dITIoiUEb-QAUs386FatPCAEEwHGUz6on1XxTsU9TnszklaSoqghtGzjDRut9bIbWExxzFtgTHaP4-JBx5HYVqcTqfMjsEyvHCkp-Sn1M_d7tXa6Dr2NieTD33Mb0oXngYiob3LJy-gDr_aUw3Xk74s48L9kss6lxumwezW5EQphC3QSL-fNhEFwUwMEqSwMrNeHulCvE0XYn4YlG-saMu4">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 4 Nights / 5 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.8 (92 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Jaisalmer &amp; Longewala</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Thar Desert</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Longewala</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Desert Camp</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹5,999 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Jaisalmer%20%26%20Longewala%20%284%20Nights%20/%205%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Jaisalmer &amp; Longewala', '4 Nights / 5 Days', '₹5,999 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="uttarakhand" data-title="Harshil Valley &amp; Gangotri">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Harshil Valley &amp; Gangotri" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdc4Evjw6MfMj0I-OC9ytypfIk7TxWMw0ThX8e-DQLktvv_-3P-Q4ZUmaWqRZIDg6E4tFgip2ukRWU1GUs013WNdfOLtsrxUMPSGEWpiSRFbMnvyuBM3la-C8NSwgPTRMV_Sfl0nccHtee8ALDBEN19N6lnfmG6T0co1y-0F5SdEWT2MtAARQ4FK4vq0mN-Oe0_hij1oX0BoUuMyRf0wK0_kMqiwqkwz4FRGEN9c0">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 4 Nights / 5 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (78 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Harshil Valley &amp; Gangotri</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Harshil Valley</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Gangotri</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹6,499 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Harshil%20Valley%20%26%20Gangotri%20%284%20Nights%20/%205%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Harshil Valley &amp; Gangotri', '4 Nights / 5 Days', '₹6,499 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="package-card bg-surface-container-lowest rounded-xl border border-outline-variant/60 overflow-hidden shadow-sm hover:border-primary-container/50 transition-all duration-150 flex flex-col" data-region="himachal" data-title="Spiti Valley">
+          <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+            <img alt="Spiti Valley" loading="lazy" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsoNyHb7XqJZcWprQ2ZplsI0qZjjupAtPyU6rpTuWdwOvlLzn-svx7K8vT2wWYyyIvjNsTAUeqiodENaDHK-lKCbxpsu7Che7RrOfLDtZF9YWQ3lU1acspfRoBg5y9tYl4B2u3g571CJ5O9mMNYjJlEC-xJ_VXYb5tRuRXpYDVHgm5X5zXoSmpm4yVkFJWt9E3LG-o5XHnxFsQJFXSbtudTT9xlL38jmjHhB9BThc">
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-tertiary font-label-sm text-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span> Verified DMC</span>
+          </div>
+          <div class="p-space-md flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-body-sm font-body-sm text-on-surface-variant mb-1.5">
+                <span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-[15px] text-primary">schedule</span> 6 Nights / 7 Days</span>
+                <span class="inline-flex items-center gap-1 font-medium text-on-surface"><span class="material-symbols-outlined text-[15px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (134 bookings)</span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-3">Spiti Valley</h2>
+              <div class="flex flex-wrap gap-1.5 mb-4"><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Key Monastery</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Chandratal</span><span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tempo Traveller</span></div>
+            </div>
+            <div class="pt-3 border-t border-surface-container flex items-center justify-between gap-3 flex-wrap">
+              <div><span class="block font-body-sm text-body-sm text-on-surface-variant">Starting from</span><span class="font-headline-md text-headline-md text-on-surface">₹15,499 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ person</span></span></div>
+              <div class="flex items-center gap-2">
+                <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20the%20itinerary%20for%3A%20Spiti%20Valley%20%286%20Nights%20/%207%20Days%29" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors">View Itinerary</a>
+                <button onclick="selectPackage('Spiti Valley', '6 Nights / 7 Days', '₹15,499 / person')" class="px-3 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="button">Select Package</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="hidden bg-surface-container-lowest border border-outline-variant/70 rounded-xl p-10 text-center mt-6" id="no-results">
+        <span class="material-symbols-outlined text-[36px] text-outline mb-2">search_off</span>
+        <p class="font-body-md text-body-md text-on-surface-variant">No packages match your search. Try another destination or request a custom mandate.</p>
+      </div>
+    </div>
+
+    <aside id="mandate" class="lg:col-span-4 lg:sticky lg:top-24">
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-space-lg shadow-sm">
+        <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-surface-container">
+          <h2 class="font-headline-md text-headline-md text-on-surface">Request Custom North India Mandate</h2>
+          <span class="material-symbols-outlined text-primary">assignment</span>
+        </div>
+        <div class="hidden mb-4 p-3 rounded-lg bg-primary-fixed/40 border border-primary-fixed-dim" id="selected-package-banner">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-label-sm text-primary">Selected Package</span>
+            <button class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface" onclick="clearSelectedPackage()" type="button">Clear</button>
+          </div>
+          <p class="font-label-md text-label-md text-on-surface mt-0.5" id="selected-package-name"></p>
+        </div>
+        <form class="space-y-4" id="mandate-form" action="/cross-referral" method="POST">
+          <input type="hidden" name="target_service" value="Tourism — North India">
+          <input type="hidden" name="requirement_details" id="requirement_details">
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="user_name">Your Name</label>
+            <input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="user_name" name="user_name" required placeholder="Full Name" type="text">
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="user_phone">WhatsApp Number</label>
+            <input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="user_phone" name="user_phone" required placeholder="e.g. 9811XXXXXX" type="tel">
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="circuit-select">Destination / Circuit</label>
+            <select class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="circuit-select">
+              <option>Manali, Sissu &amp; Kasol</option>
+              <option>Kasol-Kheerganga</option>
+              <option>Jibhi, Tirthan &amp; Jalori Pass</option>
+              <option>McLeodganj &amp; Triund</option>
+              <option>Spiti Valley</option>
+              <option>Leh-Ladakh &amp; Pangong Lake</option>
+              <option>Kashmir: Srinagar, Gulmarg &amp; Pahalgam</option>
+              <option>Chopta</option>
+              <option>Harshil Valley &amp; Gangotri</option>
+              <option>Rishikesh, Mussoorie &amp; Tehri</option>
+              <option>Udaipur, Mount Abu</option>
+              <option>Jaisalmer &amp; Longewala</option>
+              <option>Delhi – Agra – Jaipur Golden Triangle</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="travel-dates">Travel Dates</label>
+              <input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="travel-dates" placeholder="e.g., 14–19 May" type="text">
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="group-size">Group Size</label>
+              <input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="group-size" type="text" value="6 Travelers">
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="vehicle-pref">Vehicle Preference</label>
+            <select class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="vehicle-pref">
+              <option>Innova Crysta</option>
+              <option>Tempo Traveller (12-Seater)</option>
+              <option>Self-Drive SUV</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="budget-range">Budget Range (per person)</label>
+            <select class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="budget-range" name="budget_range">
+              <option>₹3,000 – ₹6,000</option>
+              <option>₹6,000 – ₹10,000</option>
+              <option>₹10,000 – ₹20,000</option>
+              <option>₹20,000+ (Premium / Bespoke)</option>
+            </select>
+          </div>
+          <button class="w-full h-11 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 transition-colors duration-150" type="submit"><span>Match with 3 Verified DMCs →</span></button>
+          <div class="flex items-center justify-center gap-2 pt-1 text-body-sm font-body-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-primary">verified_user</span><span>Zero cold calls • 100% Escrow-protected</span>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  const TAB_INFO = {
+    dmcs: ['Verified DMCs & Operators', 'Our KYB-screened destination management companies handle stays, permits, guides and ground logistics across North India. Share your requirement and we match you with 3 verified operators.'],
+    transport: ['Transport & Tempo Travellers', 'Tempo Travellers, Innova Crysta and SUVs with verified local drivers and transporters for Himalayan and Rajasthan circuits. Tell us your route and group size for quotes.'],
+    custom: ['Custom Itinerary', "Can't find the right package? Describe your dates, group and budget and our desk will design a tailored itinerary with verified partners."]
+  };
+  const tabInfo = document.getElementById('tab-info');
+  const grid = document.getElementById('packages-grid');
+  document.querySelectorAll('.service-tab').forEach(tab => tab.addEventListener('click', () => {
+    document.querySelectorAll('.service-tab').forEach(t => {
+      t.classList.remove('bg-primary-container', 'text-on-primary');
+      t.classList.add('text-on-surface-variant', 'hover:bg-surface-container', 'hover:text-on-surface');
+    });
+    tab.classList.add('bg-primary-container', 'text-on-primary');
+    tab.classList.remove('text-on-surface-variant', 'hover:bg-surface-container', 'hover:text-on-surface');
+    const info = TAB_INFO[tab.dataset.tab];
+    if (info) {
+      document.getElementById('tab-info-title').textContent = info[0];
+      document.getElementById('tab-info-text').textContent = info[1];
+      tabInfo.classList.remove('hidden');
+    } else {
+      tabInfo.classList.add('hidden');
+    }
+  }));
+
+  let activeRegion = 'all';
+  const searchInput = document.getElementById('package-search');
+  const cards = document.querySelectorAll('.package-card');
+  const noResults = document.getElementById('no-results');
+  function filterCards() {
+    const q = searchInput.value.toLowerCase().trim();
+    let n = 0;
+    cards.forEach(c => {
+      const ok = (activeRegion === 'all' || c.dataset.region === activeRegion) && (!q || c.innerText.toLowerCase().includes(q));
+      c.style.display = ok ? 'flex' : 'none';
+      if (ok) n++;
+    });
+    noResults.classList.toggle('hidden', n !== 0);
+  }
+  document.querySelectorAll('.region-pill').forEach(pill => pill.addEventListener('click', () => {
+    activeRegion = pill.dataset.region;
+    document.querySelectorAll('.region-pill').forEach(p => {
+      p.classList.remove('bg-primary', 'text-on-primary');
+      p.classList.add('bg-surface-container', 'text-on-surface-variant');
+    });
+    pill.classList.add('bg-primary', 'text-on-primary');
+    pill.classList.remove('bg-surface-container', 'text-on-surface-variant');
+    filterCards();
+  }));
+  searchInput.addEventListener('input', filterCards);
+
+  let selected = '';
+  window.selectPackage = function (name, duration, price) {
+    selected = name + ' (' + duration + ', ' + price + ')';
+    document.getElementById('selected-package-name').textContent = selected;
+    document.getElementById('selected-package-banner').classList.remove('hidden');
+    const sel = document.getElementById('circuit-select');
+    for (const o of sel.options) { if (o.text === name) { sel.value = o.value; break; } }
+    document.getElementById('mandate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.clearSelectedPackage = function () {
+    selected = '';
+    document.getElementById('selected-package-banner').classList.add('hidden');
+  };
+
+  document.getElementById('mandate-form').addEventListener('submit', () => {
+    const parts = [
+      'Destination: ' + document.getElementById('circuit-select').value,
+      'Dates: ' + (document.getElementById('travel-dates').value || 'Flexible'),
+      'Group size: ' + document.getElementById('group-size').value,
+      'Vehicle: ' + document.getElementById('vehicle-pref').value
+    ];
+    if (selected) parts.unshift('Selected package: ' + selected);
+    document.getElementById('requirement_details').value = parts.join(' | ');
+  });
+})();
+</script>
+{% endblock %}
