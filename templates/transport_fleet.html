@@ -1,0 +1,175 @@
+{% extends "layout.html" %}
+
+{% block title %}TrustHub — Transport & Fleet Services | Client Solutions{% endblock %}
+
+{% block content %}
+{% set inp = "w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed" %}
+{% set img = "https://lh3.googleusercontent.com/aida-public/" %}
+{% set fleets = [
+  {"name":"Force Urbania 17-Seater Luxury","cat":"tempo corporate","cities":"Delhi NCR|Chandigarh & Manali","seats":"17-Seater","rating":"4.9","trips":"142","rate":"₹38 / km","feat":["Dual AC","Pushback Seats","Experienced Hill Driver","All-India Permit"],"img":"AB6AXuD0pWYVB-UxCxlaKLd35U-PM-eH6qkfcgBNYKcXWOAaKyAjC-9eOoL9e_0vydS1CnBbWvL1kdonhsXzZQ9SnilYHPV9rLLEpXtSWd0v8yYF2M88m84FNUaOXNLTNVq7DaU20vTd5C-uZJ2kpHrr0xroh50ZpwlDm6RtJwxsPo5vWwZ2EE1CpJI_7lhWasg8AUq5cc1NKbZ2K2r7GAq-2VhkJkq28tY-ijNvesKdat0"},
+  {"name":"12-Seater Tempo Traveller Maharaja","cat":"tempo","cities":"Delhi NCR|Chandigarh & Manali|Jaipur & Udaipur","seats":"12-Seater","rating":"4.8","trips":"215","rate":"₹28 / km","feat":["AC","1x1 Maharaja Seats","Experienced Hill Driver","USB Charging"],"img":"AB6AXuBiNs17X-hVrGNUhFfznta4U_KZDp6XmLKhPauhFClBXjNsHfEcLPvLhyqWcQoq0LCTWOJO-9RVR6vq2phtJgHEElUvTyEE7lfFzTuTv90h0ZAgKlzyAQRImIh1yhwkLuZnbacbdUVS9-06jNYHl3u2W4iFCTyrxVm1p92rLVdWD9Q1VIvhdgi5LbSwJZe1EpclWbp3ByRKxLRiKr4T_4mVz6RQJdAQRWW-ylBlVfE"},
+  {"name":"Toyota Innova Crysta","cat":"suv corporate","cities":"Delhi NCR|Mumbai & Pune|Ahmedabad & Surat|Jaipur & Udaipur","seats":"7-Seater","rating":"4.9","trips":"380","rate":"₹22 / km","feat":["Climate Control AC","Captain Seats","Chauffeur Uniformed","All-India Permit"],"img":"AB6AXuC-DFc9xSHksleQJ6LOB88pCuB7ghViVP7HM4MkhoAxtwXLMC8JO6FRXmB25AzuWBbNRENc_tCZ4a3E6doxmVSz1NAIRAPZ-cUZgA1CpFVzkHjK5Xhp87GUrUeFkNKO0DmTSpck1y0uNRHk6aO6vazF7aei6WYZgx40qL7UQoLkaxD2EvVRbBbUpZBZwBgAvEzab2-qYGCIqSTKAym5LSjqr68S6zqSE-QkGmsoWpQ"},
+  {"name":"45-Seater Volvo B9R Multi-Axle","cat":"volvo corporate","cities":"Delhi NCR|Mumbai & Pune|Jaipur & Udaipur|Ahmedabad & Surat","seats":"45-Seater","rating":"4.9","trips":"96","rate":"₹75 / km","feat":["AC","Air Suspension","PA System & TV","All-India Permit"],"img":"AB6AXuDkKqGq8AH62tas47LDMwSG3W3_TTdV_hgDSBS2De1rBxNF0qZgchnSu2zoGp3HR4wN5SfyMlxYiX0-wyeaLYhAxksbk-28NvYZpLJBHoiCyP3AdSuGFDNENMVfskoy15n0v6NG51TQYMi3IK6b2l_3Pr1daLNrRIZmaKvtqL3Gvg9lQyi9iAVBH4YceM4zIpN3-wRAtZ--kiEInGXXTTGauS-xOWTGzlDCLXzjHuM"},
+  {"name":"26-Seater Mini Coach","cat":"volvo corporate","cities":"Jaipur & Udaipur|Ahmedabad & Surat|Mumbai & Pune","seats":"26-Seater","rating":"4.7","trips":"118","rate":"₹42 / km","feat":["AC","Pushback Seats","Large Luggage Boot","All-India Permit"],"img":"AB6AXuA7anrkHAsdVsSo-jhsv0316sFYXV7FoaWWYMsb1jcY4xISDgJ_TumyslJ4VoDPH4ss7HkQabLIc39VUAMsz6IeZxdAwxpQgAXv2o0b9udw4dD_DUttWjmvA9DVxuK02Zhl8_OlNNTQ0-XBXndgb-O2Sc8BaqjZjvWB7eCgQn8GV4iswP_BYmC8Hmgmi00hzhl105cDaT1iRrnFfCXavhGAcYXu1zw9B6NxNvDBt2A"},
+  {"name":"Maruti Ertiga / Dzire Fleet","cat":"suv corporate","cities":"Delhi NCR|Mumbai & Pune|Ahmedabad & Surat|Chandigarh & Manali","seats":"4–7 Seater","rating":"4.8","trips":"510","rate":"₹4,500 / day","feat":["AC","GPS Tracked","Corporate Billing","8hr / 80km Pkg"],"img":"AB6AXuDPvL5JXRJV2RPJyUv_qpj-JmiVqvLuYnzRXS-cQ8agQm3LbpA36MWOuARUczZLS17n2EJM-eutLHpWHqtROkrEqc4b3hrZ8oJ65sPUak7eFDHOk3XbSbge6KnV3SEAfGPizozbh46Urm_uIctWVlZnDrNjIitNTG9FSUf9pNOdcMY-BzsNoQCNj6HnHUpSqXLxG6mIvIiFUJpuhNZ4ZmaJiWj2R1GpQ9afmcqOIaU"}
+] %}
+<div class="max-w-[1360px] w-full mx-auto px-gutter py-space-lg">
+
+  <section class="mb-space-lg">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant mb-3 flex-wrap">
+      <a class="hover:text-primary transition-colors" href="/">TrustHub</a>
+      <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+      <a class="hover:text-primary transition-colors" href="/client-solutions">Client Solutions</a>
+      <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+      <span class="text-on-surface font-medium">Transport &amp; Fleet Services</span>
+    </nav>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="max-w-3xl">
+        <h1 class="font-headline-xl-mobile sm:font-display-hero text-headline-xl-mobile sm:text-display-hero text-on-surface mb-2">Transport &amp; Fleet Services</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant">Vetted commercial fleet operators, luxury coaches, Tempo Travellers, and escrow-protected intercity charters across North &amp; West India.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        {% for icon, label in [("verified","500+ Verified Fleets"),("gps_fixed","GPS & Permit Verified"),("shield_lock","Escrow-Protected Charters")] %}
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-tertiary-fixed/30 border border-tertiary-fixed-dim text-on-tertiary-fixed-variant text-label-md font-label-md"><span class="material-symbols-outlined text-[18px] text-tertiary" style="font-variation-settings: 'FILL' 1;">{{ icon }}</span><span>{{ label }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/80 p-5 shadow-sm mb-space-lg">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-surface-container">
+      <div class="flex flex-wrap items-center gap-1.5 bg-surface-container-low p-1 rounded-lg border border-outline-variant/60">
+        {% for key, label in [("all","All Vehicles"),("tempo","Tempo Travellers & Vans"),("suv","SUVs & Sedans"),("volvo","Luxury Volvo Coaches"),("corporate","Corporate & Event Fleets")] %}
+        <button class="fleet-tab px-3.5 py-1.5 rounded-lg text-label-md font-label-md transition-all {% if loop.first %}bg-surface-container-lowest text-on-surface font-semibold shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" data-category="{{ key }}" type="button">{{ label }}</button>
+        {% endfor %}
+      </div>
+      <div class="relative w-full lg:w-80">
+        <span class="material-symbols-outlined text-outline text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+        <input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-fixed" id="fleet-search" placeholder="Pickup city, route, or vehicle type" type="text">
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 pt-4">
+      <span class="text-label-sm font-label-sm text-on-surface-variant mr-1">Popular Corridors:</span>
+      {% for c in ["Delhi NCR","Chandigarh & Manali","Jaipur & Udaipur","Ahmedabad & Surat","Mumbai & Pune"] %}
+      <button class="city-pill px-3 py-1 rounded-full bg-surface-container-low hover:bg-primary-fixed/50 border border-outline-variant/70 text-body-sm font-body-sm text-on-secondary-fixed-variant transition-colors" data-city="{{ c }}" type="button">{{ c }}</button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="mb-space-lg">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <p class="text-body-md font-body-md text-on-surface-variant">Showing <span class="font-semibold text-on-surface" id="fleet-count">{{ fleets|length }}</span> verified commercial fleet options</p>
+      <div class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[18px] text-primary">verified_user</span><span>All operators undergo RC, Permit &amp; Driver KYC checks</span></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for f in fleets %}
+      <article class="fleet-card bg-surface-container-lowest rounded-xl border border-outline-variant/80 shadow-sm hover:border-primary-container/50 hover:shadow-md transition-all duration-150 flex flex-col overflow-hidden" data-category="{{ f.cat }}" data-cities="{{ f.cities }}">
+        <div class="relative h-48 bg-surface-container">
+          <img class="w-full h-full object-cover" loading="lazy" alt="{{ f.name }}" src="{{ img }}{{ f.img }}">
+          <div class="absolute top-3 left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 border border-tertiary-fixed-dim text-on-tertiary-fixed-variant text-label-sm font-label-sm shadow-sm"><span class="material-symbols-outlined text-[14px] text-tertiary" style="font-variation-settings: 'FILL' 1;">verified</span><span>Verified Operator</span></div>
+          <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-primary text-on-primary text-label-sm font-label-sm shadow-sm">{{ f.seats }}</div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-1 text-body-sm font-body-sm text-on-surface"><span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span><span class="font-semibold">{{ f.rating }}</span><span class="text-on-surface-variant">({{ f.trips }} charters)</span></div>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-fixed/60 text-on-primary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]">lock</span>Escrow Protected</span>
+          </div>
+          <h2 class="text-headline-md font-headline-md text-on-surface mb-3">{{ f.name }}</h2>
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            {% for x in f.feat %}<span class="px-2 py-1 rounded bg-surface-container-low text-body-sm font-body-sm text-on-surface-variant">{{ x }}</span>{% endfor %}
+          </div>
+          <div class="mt-auto pt-4 border-t border-surface-container flex items-center justify-between gap-3">
+            <div><span class="block text-label-sm font-label-sm text-on-surface-variant">Starting Rate</span><span class="text-headline-sm font-headline-sm text-primary">{{ f.rate }}</span></div>
+            <div class="flex items-center gap-2">
+              <a href="https://wa.me/918529171368?text={{ ('Hi TrustHub, please share specs for: ' ~ f.name)|urlencode }}" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant hover:bg-surface-container-low text-on-surface text-label-md font-label-md transition-colors">View Specs</a>
+              <button onclick="bookFleet({{ f.name|tojson|forceescape }}, {{ f.rate|tojson|forceescape }})" class="px-3.5 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-md font-label-md transition-colors" type="button">Book Fleet</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="hidden mt-4 p-4 rounded-lg bg-surface-container-low text-on-surface-variant text-body-md" id="no-results">No fleets match your filters.</div>
+  </section>
+
+  <section id="charter" class="scroll-mt-24">
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/80 shadow-sm p-6 lg:p-8">
+      <div class="mb-6 pb-5 border-b border-surface-container">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary-fixed/50 text-on-primary-fixed-variant text-label-sm font-label-sm mb-2"><span class="material-symbols-outlined text-[14px]">corporate_fare</span><span>Enterprise &amp; Multi-Vehicle Charters</span></div>
+        <h2 class="text-headline-lg font-headline-lg text-on-surface">Request Custom Fleet or Corporate Charter</h2>
+        <p class="text-body-md font-body-md text-on-surface-variant mt-1">Need multiple coaches for a corporate offsite, wedding convoy, or custom intercity itinerary? Receive competitive, escrow-backed quotes.</p>
+      </div>
+      <div class="hidden mb-4 p-3 rounded-lg bg-primary-fixed/40 border border-primary-fixed-dim flex items-center justify-between" id="selected-banner">
+        <span class="text-label-md font-label-md text-on-surface">Selected: <span id="selected-name"></span></span>
+        <button class="text-body-sm text-on-surface-variant hover:text-on-surface" onclick="clearFleet()" type="button">Clear</button>
+      </div>
+      <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end" id="charter-form" action="/cross-referral" method="POST">
+        <input type="hidden" name="target_service" value="Transport & Fleet Services">
+        <input type="hidden" name="requirement_details" id="requirement_details">
+        <input type="hidden" name="budget_range" id="budget_range" value="Quote requested">
+        <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="user_name">Your Name</label><input class="{{ inp }}" id="user_name" name="user_name" required placeholder="Full Name" type="text"></div>
+        <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="user_phone">WhatsApp Number</label><input class="{{ inp }}" id="user_phone" name="user_phone" required placeholder="e.g. 9811XXXXXX" type="tel"></div>
+        <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="route-input">Pickup &amp; Drop Route</label><input class="{{ inp }}" id="route-input" required placeholder="e.g., Delhi NCR → Manali" type="text"></div>
+        <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="dates-input">Travel Dates</label><input class="{{ inp }}" id="dates-input" required placeholder="e.g., 14–18 May" type="text"></div>
+        <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="pax-input">Passenger Count</label><input class="{{ inp }}" id="pax-input" min="1" required placeholder="e.g., 45" type="number"></div>
+        <div>
+          <label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="vehicle-select">Vehicle Type</label>
+          <select class="{{ inp }}" id="vehicle-select">
+            <option>Tempo Traveller / Urbania</option><option>Luxury Volvo Coach</option><option>SUVs &amp; Executive Sedans</option><option>Mixed Corporate Fleet</option>
+          </select>
+        </div>
+        <div class="md:col-span-2"><button class="w-full h-10 px-4 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-md font-label-md transition-colors" type="submit">Get Quotes from 3 Verified Operators →</button></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const tabs = document.querySelectorAll('.fleet-tab'), cards = document.querySelectorAll('.fleet-card');
+  const search = document.getElementById('fleet-search'), pills = document.querySelectorAll('.city-pill');
+  let cat = 'all', city = '';
+  function filter() {
+    const q = search.value.trim().toLowerCase(); let n = 0;
+    cards.forEach(c => {
+      const ok = (cat === 'all' || c.dataset.category.split(' ').includes(cat)) &&
+                 (!city || c.dataset.cities.split('|').includes(city)) &&
+                 (!q || c.innerText.toLowerCase().includes(q) || c.dataset.cities.toLowerCase().includes(q));
+      c.style.display = ok ? '' : 'none'; if (ok) n++;
+    });
+    document.getElementById('fleet-count').textContent = n;
+    document.getElementById('no-results').classList.toggle('hidden', n !== 0);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm'); x.classList.add('text-on-surface-variant'); });
+    t.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm'); t.classList.remove('text-on-surface-variant');
+    cat = t.dataset.category; filter();
+  }));
+  pills.forEach(p => p.addEventListener('click', () => {
+    const on = city === p.dataset.city;
+    pills.forEach(x => x.classList.remove('bg-primary-fixed', 'text-primary', 'font-medium'));
+    city = on ? '' : p.dataset.city;
+    if (!on) p.classList.add('bg-primary-fixed', 'text-primary', 'font-medium');
+    filter();
+  }));
+  search.addEventListener('input', filter);
+
+  let selected = '';
+  const VEH = { 'Tempo': 'Tempo Traveller / Urbania', 'Urbania': 'Tempo Traveller / Urbania', 'Volvo': 'Luxury Volvo Coach', 'Coach': 'Luxury Volvo Coach', 'Innova': 'SUVs & Executive Sedans', 'Ertiga': 'SUVs & Executive Sedans' };
+  window.bookFleet = function (name, rate) {
+    selected = name + ' (' + rate + ')';
+    document.getElementById('selected-name').textContent = selected;
+    document.getElementById('selected-banner').classList.remove('hidden');
+    for (const k in VEH) if (name.includes(k)) { document.getElementById('vehicle-select').value = VEH[k]; break; }
+    document.getElementById('charter').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.clearFleet = function () { selected = ''; document.getElementById('selected-banner').classList.add('hidden'); };
+  document.getElementById('charter-form').addEventListener('submit', () => {
+    const v = id => document.getElementById(id).value;
+    const parts = ['Route: ' + v('route-input'), 'Dates: ' + v('dates-input'), 'Passengers: ' + v('pax-input'), 'Vehicle: ' + v('vehicle-select')];
+    if (selected) parts.unshift('Selected fleet: ' + selected);
+    document.getElementById('requirement_details').value = parts.join(' | ');
+  });
+})();
+</script>
+{% endblock %}
