@@ -1,0 +1,188 @@
+{% extends "layout.html" %}
+
+{% block title %}TrustHub — Tourism: Gujarat, Maharashtra & Rajasthan | Client Solutions{% endblock %}
+
+{% block content %}
+{% set inp = "w-full h-10 px-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" %}
+{% set img = "https://lh3.googleusercontent.com/aida-public/" %}
+{% set pkgs = [
+  {"name":"Rann of Kutch & Bhuj","region":"gujarat","dur":"4 Nights / 5 Days","rating":"4.9","rev":"142","price":"₹14,999","tags":["Innova Crysta","Luxury Tent City","White Rann Permit"],"img":"AB6AXuC4QEJZVTeHcvJf622Gs6jiWE7Cb290Dj_fnQMgszcDQTv6yI01V3f3pcz5r9TS6zc9nwGyUX1caiVlR5lXItdTqvKVblvumtGtT02Kl9KGJsg695us-zYYVHWqgUvIzJWNEvQoPZbC0lnRTPhxQrPMSJEU6Z6JOnfk4wRzwswS8YJILJvlfx1w5KR93ucQne9UbfQLMa_Ndsu5zZZ-ILkF5UvibwKnhVFreIm140s"},
+  {"name":"Gir National Park & Somnath","region":"gujarat","dur":"3 Nights / 4 Days","rating":"4.8","rev":"98","price":"₹11,499","tags":["Gypsy Safari","Forest Resort","Temple Darshan"],"img":"AB6AXuBfn_f5uH0Mdf3vLN5ZQEDq9DkUyyKXxzoN42Bd8eo0NTbng6IfFNMzPXIIny-g3OdmnnJfrXKOWsvS4qTSg8FQwaQnEpyXuXBOKumpTnZzvs0ZkKGoDc0vs4bQM7jx9DGTg43CMhnz38Pqu_Hbe1h6fszoiCtY4-E9wtnrYVER_AmRNyplZAlGIxv-KFj7nE8OVqftffHilX-3GdXwu7uVmNDbzoVV-6OSNdfnPXI"},
+  {"name":"Udaipur, Mount Abu & Kumbhalgarh","region":"rajasthan","dur":"4 Nights / 5 Days","rating":"4.9","rev":"215","price":"₹16,299","tags":["Tempo Traveller","Heritage Stay","Lake Pichola Boat"],"img":"AB6AXuB0jQh8zEwqCENZqPa_RgrSdEJmrrLwcEd2ZQurAIL0KEZuw9JVUzHj6UtRjh-f6N-QZSDmvwiSEi1Yysd64Venh0AAF6XC6--mN50TeTlvJoFaTJR2eN0vWn_ZRnj3pU5PNWqK5Is69UdPCOOEr6YMhki0iy4UAd59flOmUikzxojckl4VRZpiM-mUB1ZMjFxiW-UNfRNBJ-GNoNbFxgRbIejziUBZJSCKGIX-SE8"},
+  {"name":"Jaisalmer Desert & Jodhpur","region":"rajasthan","dur":"4 Nights / 5 Days","rating":"4.8","rev":"176","price":"₹15,899","tags":["Innova Crysta","Desert Camp","Dune Safari"],"img":"AB6AXuAus__A6TXlgPOnzWi8xiWa2UEbo7gQpO75tLjUXWQteZJH6gIG06qW_3hFxGXrPWogV2N7kzQ2R7-a18_Gw-srTJ8o3MEhrHrwxoDSwex-TaDHU1uSq6WvazGK7J_w1QgRdjY2SpKsBazmc1iLs-_qHhOoukdKJFN_eeOanKv5oZIs8lgN67aHHhe9Y4YZPAD6mo7ydzUr_1J3GeQ94BX71TO4nn1C7xpUqPh9IPU"},
+  {"name":"Lonavala, Mahabaleshwar & Panchgani","region":"maharashtra","dur":"3 Nights / 4 Days","rating":"4.7","rev":"112","price":"₹8,499","tags":["AC Sedan / SUV","Hill Resort","Valley Viewpoints"],"img":"AB6AXuDkHlHtq916adZm4sJCI9brVHQL9aScKwcnhV9HA6qCs5m3ke6PBS75GP8AKy_k9lJL2oELt7HAhMLFSPJRM9nJeDKNvTLkEKo80i4wxiV1ti7j_AZ4ZkBPp8CYykyrJi3linZpLy9DltXhv6BSPkAoP5ycmkhJJlHqHGd5phVQ73BP1S0_-6kjUvc7jXLfl0GR6Q0_jDpOot4OABCTrmlz4V3OWlDbrmazIp4DnKY"},
+  {"name":"Konkan Coast & Tarkarli","region":"maharashtra coastal","dur":"4 Nights / 5 Days","rating":"4.8","rev":"84","price":"₹10,999","tags":["Tempo Traveller","Beachfront Stay","Sindhudurg Fort"],"img":"AB6AXuAVQXvIX7ztnM5Jum4viA3n0YWFgQsG5noy-uNkcULbzbYwJ83ARLxpQR-4gWKlcTtYcAh6naD8Czlwhh65FmKPfqg8kyQkHrk2djH06WbRve7jN2jhislZ6coL6Elv8orDZDttbWZ8IwsjWcUMEyLvpaUobrWrbITIXyFWd0ioIaPaFGnP3iXLSYh8EfHcnblr_me7W3PVyJJzm3QDzOiG0dmXNn7AKLxAo9kuWBo"},
+  {"name":"Statue of Unity & Kevadia","region":"gujarat","dur":"2 Nights / 3 Days","rating":"4.9","rev":"164","price":"₹6,499","tags":["AC Coach / SUV","Tent City Stay","Viewing Gallery"],"img":"AB6AXuCvaefqyeBgiT7GuW9_RPKePRE1Jko19kzXwbIv28fBHfclAEz0F8TAY-0pwCfogi71pmdVtne5BsJPDhJzYAOT1o2mV2oOWA-t_oAwnuzZ4DutvOPGTMBfbOcp-_l_fDIZdxUVA0aHyZ4sENoZxL2uwHLreXt9sqDFmg1G-_nRYKhlu-kU5Aw9Y9MCkytxyeyfSIOR-zOCqECY6SVnuV7wgYFBHMMxDIxIo-Eej-g"},
+  {"name":"Jaipur, Pushkar & Ajmer","region":"rajasthan","dur":"3 Nights / 4 Days","rating":"4.8","rev":"193","price":"₹12,799","tags":["Innova Crysta","Heritage Haveli","Amer Fort Guide"],"img":"AB6AXuCASVZM6W5T97GmU2TS3cHXmHB3K9CYDAh7-hwVZ8eJqlUmjlY3e92Nc6dQ4no2k3tJLqBUzB4OIOQ9_6o74LyOqNRzgqMoHr-lHurqz09GMcBd8PiNhPpKdN3-qON3qEs5_jWXyFU-me01nc5H8Sv4OTZYIwIc15Ha-QctDUdy0-sZJXnu6AzTcCtYQPhuBgz8rR-evCronyKmvGR6Xd8v_zA61RbGkO0FWBk6BHg"}
+] %}
+<div class="max-w-[1360px] w-full mx-auto px-gutter py-space-lg">
+  <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant mb-3 flex-wrap">
+    <a class="hover:text-primary transition-colors" href="/">TrustHub</a>
+    <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+    <a class="hover:text-primary transition-colors" href="/client-solutions">Client Solutions</a>
+    <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+    <span class="text-on-surface font-medium">Tourism — Gujarat, Maharashtra &amp; Rajasthan</span>
+  </nav>
+
+  <section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 sm:p-space-xl mb-space-lg shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-primary-fixed/50 text-primary text-label-sm font-label-sm mb-3"><span class="material-symbols-outlined text-[16px]">travel_explore</span><span>WEST INDIA REGIONAL CORRIDOR</span></div>
+        <h1 class="font-headline-xl-mobile sm:font-headline-xl text-headline-xl-mobile sm:text-headline-xl text-on-surface mb-2">Tourism — Gujarat, Maharashtra &amp; Rajasthan</h1>
+        <p class="text-body-lg font-body-lg text-on-surface-variant">Vetted regional DMCs, heritage tour operators, and escrow-protected packages across Rann of Kutch, Gir, Udaipur, Jaisalmer, Konkan, and Mahabaleshwar.</p>
+        <a href="/client-solutions/tourism-north-india" class="inline-flex items-center gap-1 mt-3 text-label-md font-label-md text-primary hover:underline">Looking for Himachal, Ladakh &amp; Uttarakhand? See North India packages<span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>
+      </div>
+      <div class="flex flex-wrap lg:flex-col gap-2.5 shrink-0">
+        {% for icon, label in [("verified","280+ Verified Partners"),("fact_check","100% KYB Screened"),("lock","Escrow-Protected Bookings")] %}
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-tertiary-fixed/40 border border-tertiary-fixed-dim text-tertiary text-label-md font-label-md"><span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">{{ icon }}</span><span>{{ label }}</span></div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-4 mb-space-lg shadow-sm">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-surface-container">
+      <div class="flex flex-wrap items-center gap-1 bg-surface-container-low p-1 rounded-lg border border-outline-variant/50 w-fit">
+        {% for key, label in [("packages","Curated Packages"),("dmcs","Verified DMCs & Operators"),("camps","Heritage & Desert Camps")] %}
+        <button class="tab-btn px-3.5 py-1.5 rounded-lg text-label-md font-label-md transition-all {% if loop.first %}bg-surface-container-lowest text-on-surface font-semibold shadow-sm{% else %}text-on-surface-variant hover:text-on-surface{% endif %}" data-tab="{{ key }}" type="button">{{ label }}</button>
+        {% endfor %}
+      </div>
+      <div class="relative w-full md:w-72">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+        <input class="w-full h-10 pl-10 pr-3 rounded-lg border border-outline-variant bg-surface-container-lowest text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="packageSearch" placeholder="Search destinations, vehicles, stays..." type="text">
+      </div>
+    </div>
+    <div class="hidden mt-4 p-4 rounded-lg bg-surface-container-low border border-outline-variant/60" id="tab-info">
+      <h3 class="font-headline-sm text-headline-sm text-on-surface mb-1" id="tab-info-title"></h3>
+      <p class="font-body-md text-body-md text-on-surface-variant mb-3" id="tab-info-text"></p>
+      <a href="#mandate" class="inline-flex px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-md font-label-md">Request a Quote</a>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 pt-4">
+      <span class="text-label-sm font-label-sm text-on-surface-variant mr-1">REGION:</span>
+      {% for key, label in [("all","All West India"),("gujarat","Gujarat & Kutch"),("rajasthan","Rajasthan Heritage"),("maharashtra","Maharashtra & Konkan"),("coastal","Goa & Coastal")] %}
+      <button class="region-pill px-3 py-1 rounded-full text-label-md font-label-md transition-colors {% if loop.first %}bg-primary-container text-on-primary{% else %}bg-surface-container text-on-surface-variant hover:bg-surface-container-high{% endif %}" data-region="{{ key }}" type="button">{{ label }}</button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-4">
+    {% for p in pkgs %}
+    <article class="package-card bg-surface-container-lowest border border-outline-variant/60 rounded-xl overflow-hidden shadow-sm hover:border-primary-container/40 hover:shadow-md transition-all duration-150 flex flex-col" data-region="{{ p.region }}">
+      <div class="relative h-48 w-full overflow-hidden bg-surface-container">
+        <img alt="{{ p.name }}" loading="lazy" class="w-full h-full object-cover" src="{{ img }}{{ p.img }}">
+        <div class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-container-lowest/95 text-tertiary border border-tertiary-fixed-dim text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">verified</span><span>Verified DMC</span></div>
+        <div class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-on-surface/80 text-on-primary text-label-sm font-label-sm">{{ p.dur }}</div>
+      </div>
+      <div class="p-5 flex-1 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-1 text-label-md font-label-md text-on-surface"><span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">star</span><span>{{ p.rating }}</span><span class="text-on-surface-variant">({{ p.rev }})</span></div>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-fixed/50 text-primary text-label-sm font-label-sm"><span class="material-symbols-outlined text-[13px]">shield</span>Escrow Protected</span>
+          </div>
+          <h3 class="text-headline-sm font-headline-sm text-on-surface mb-2">{{ p.name }}</h3>
+          <div class="flex flex-wrap gap-1.5 mb-4">{% for t in p.tags %}<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant text-body-sm font-body-sm">{{ t }}</span>{% endfor %}</div>
+        </div>
+        <div class="pt-4 border-t border-surface-container">
+          <div class="flex items-baseline justify-between mb-3">
+            <span class="text-body-sm font-body-sm text-on-surface-variant">Starting from</span>
+            <span class="text-headline-md font-headline-md text-primary">{{ p.price }} <span class="text-body-sm font-body-sm text-on-surface-variant font-normal">/ person</span></span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="https://wa.me/918529171368?text={{ ('Hi TrustHub, please share the itinerary for: ' ~ p.name ~ ' (' ~ p.dur ~ ')')|urlencode }}" target="_blank" rel="noopener" class="h-9 inline-flex items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest hover:bg-surface-container text-on-surface text-label-md font-label-md transition-colors">View Itinerary</a>
+            <button onclick="selectPackage({{ p.name|tojson|forceescape }}, {{ p.dur|tojson|forceescape }}, {{ (p.price ~ ' / person')|tojson|forceescape }}, {{ p.region|tojson|forceescape }})" class="h-9 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-md font-label-md transition-colors" type="button">Select Package</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <div class="hidden mb-6 p-4 rounded-lg bg-surface-container-low text-on-surface-variant text-body-md" id="no-results">No packages match yet — post a custom mandate below and our desk will design one.</div>
+
+  <section id="mandate" class="scroll-mt-24 mt-space-xl bg-surface-container-lowest border border-outline-variant/60 rounded-xl p-6 sm:p-space-xl shadow-sm">
+    <div class="mb-6">
+      <div class="inline-flex items-center gap-1.5 text-label-sm font-label-sm text-primary mb-1.5"><span class="material-symbols-outlined text-[16px]">assignment_turned_in</span><span>CUSTOM GROUP &amp; CORPORATE MANDATES</span></div>
+      <h2 class="text-headline-lg font-headline-lg text-on-surface">Request Custom West India Mandate</h2>
+      <p class="text-body-md font-body-md text-on-surface-variant mt-1">Need a tailored multi-city itinerary, corporate offsite, or wedding charter? Submit your parameters to receive 3 competing quotes from KYB-verified regional DMCs.</p>
+    </div>
+    <div class="hidden mb-4 p-3 rounded-lg bg-primary-fixed/40 border border-primary-fixed-dim flex items-center justify-between" id="selected-banner">
+      <span class="text-label-md font-label-md text-on-surface">Selected: <span id="selected-name"></span></span>
+      <button class="text-body-sm text-on-surface-variant hover:text-on-surface" onclick="clearPackage()" type="button">Clear</button>
+    </div>
+    <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end" id="mandateForm" action="/cross-referral" method="POST">
+      <input type="hidden" name="target_service" value="Tourism — Gujarat, Maharashtra & Rajasthan">
+      <input type="hidden" name="requirement_details" id="requirement_details">
+      <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="user_name">Your Name</label><input class="{{ inp }}" id="user_name" name="user_name" required placeholder="Full Name" type="text"></div>
+      <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="user_phone">WhatsApp Number</label><input class="{{ inp }}" id="user_phone" name="user_phone" required placeholder="e.g. 9811XXXXXX" type="tel"></div>
+      <div>
+        <label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="circuit">Destination / Circuit</label>
+        <select class="{{ inp }}" id="circuit"><option>Gujarat &amp; Kutch Circuit</option><option>Rajasthan Heritage Circuit</option><option>Maharashtra &amp; Konkan</option><option>Multi-State West India</option></select>
+      </div>
+      <div><label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="dates">Travel Dates</label><input class="{{ inp }}" id="dates" placeholder="e.g. 14 Nov – 19 Nov" type="text"></div>
+      <div>
+        <label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="group">Group Size</label>
+        <select class="{{ inp }}" id="group"><option>2 - 6 Guests (Family)</option><option>7 - 15 Guests (Group)</option><option>16 - 40 Guests (Corporate)</option><option>40+ Guests (Charter)</option></select>
+      </div>
+      <div>
+        <label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="vehicle">Vehicle Preference</label>
+        <select class="{{ inp }}" id="vehicle"><option>Innova Crysta / Hycross</option><option>Tempo Traveller (12-17 Seater)</option><option>Volvo / AC Luxury Coach</option><option>Sedan / Compact SUV</option></select>
+      </div>
+      <div>
+        <label class="block text-label-sm font-label-sm text-on-surface-variant mb-1.5" for="budget_range">Budget Range</label>
+        <select class="{{ inp }}" id="budget_range" name="budget_range"><option>₹5,000 - ₹8,000 / person</option><option>₹8,000 - ₹15,000 / person</option><option>₹15,000 - ₹25,000 / person</option><option>₹25,000+ / person (Luxury)</option></select>
+      </div>
+      <div><button class="w-full h-10 px-5 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-md font-label-md transition-colors" type="submit">Match with 3 Verified DMCs →</button></div>
+    </form>
+  </section>
+</div>
+
+<script>
+(function () {
+  const TAB_INFO = {
+    dmcs: ['Verified DMCs & Operators', 'KYB-screened destination management companies across Gujarat, Rajasthan and Maharashtra handle stays, permits, guides and ground logistics. Share your requirement and we match you with 3 verified operators.'],
+    camps: ['Heritage & Desert Camps', 'Luxury tent cities in the Rann, Jaisalmer dune camps, heritage havelis and palace stays from verified hosts. Tell us your dates and group size for quotes.']
+  };
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm'); b.classList.add('text-on-surface-variant'); });
+    btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-sm'); btn.classList.remove('text-on-surface-variant');
+    const info = TAB_INFO[btn.dataset.tab], box = document.getElementById('tab-info');
+    if (info) { document.getElementById('tab-info-title').textContent = info[0]; document.getElementById('tab-info-text').textContent = info[1]; box.classList.remove('hidden'); }
+    else box.classList.add('hidden');
+  }));
+
+  const cards = document.querySelectorAll('.package-card'), search = document.getElementById('packageSearch');
+  let region = 'all';
+  function filter() {
+    const q = search.value.toLowerCase().trim(); let n = 0;
+    cards.forEach(c => {
+      const ok = (region === 'all' || c.dataset.region.split(' ').includes(region)) && (!q || c.innerText.toLowerCase().includes(q));
+      c.style.display = ok ? 'flex' : 'none'; if (ok) n++;
+    });
+    document.getElementById('no-results').classList.toggle('hidden', n !== 0);
+  }
+  document.querySelectorAll('.region-pill').forEach(pill => pill.addEventListener('click', () => {
+    region = pill.dataset.region;
+    document.querySelectorAll('.region-pill').forEach(p => { p.classList.remove('bg-primary-container', 'text-on-primary'); p.classList.add('bg-surface-container', 'text-on-surface-variant'); });
+    pill.classList.add('bg-primary-container', 'text-on-primary'); pill.classList.remove('bg-surface-container', 'text-on-surface-variant');
+    filter();
+  }));
+  search.addEventListener('input', filter);
+
+  const CIRCUIT = { gujarat: 'Gujarat & Kutch Circuit', rajasthan: 'Rajasthan Heritage Circuit', maharashtra: 'Maharashtra & Konkan' };
+  let selected = '';
+  window.selectPackage = function (name, dur, price, reg) {
+    selected = name + ' (' + dur + ', ' + price + ')';
+    document.getElementById('selected-name').textContent = selected;
+    document.getElementById('selected-banner').classList.remove('hidden');
+    const c = CIRCUIT[reg.split(' ')[0]]; if (c) document.getElementById('circuit').value = c;
+    document.getElementById('mandate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  window.clearPackage = function () { selected = ''; document.getElementById('selected-banner').classList.add('hidden'); };
+  document.getElementById('mandateForm').addEventListener('submit', () => {
+    const v = id => document.getElementById(id).value;
+    const parts = ['Circuit: ' + v('circuit'), 'Dates: ' + (v('dates') || 'Flexible'), 'Group: ' + v('group'), 'Vehicle: ' + v('vehicle')];
+    if (selected) parts.unshift('Selected package: ' + selected);
+    document.getElementById('requirement_details').value = parts.join(' | ');
+  });
+})();
+</script>
+{% endblock %}
