@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block title %}TrustHub — Legal Help & Advisory | Client Solutions{% endblock %}
+
+{% block content %}
+{% set inp = "w-full h-10 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" %}
+<div class="max-w-[1360px] w-full mx-auto px-gutter py-space-lg">
+
+  <section class="mb-space-lg">
+    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm font-body-sm text-on-surface-variant mb-3 flex-wrap">
+      <a class="hover:text-primary transition-colors" href="/">TrustHub</a>
+      <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+      <a class="hover:text-primary transition-colors" href="/client-solutions">Client Solutions</a>
+      <span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+      <span class="text-on-surface font-medium">Legal Help &amp; Advisory</span>
+    </nav>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+      <div class="lg:col-span-8">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-tertiary-fixed/40 border border-tertiary-fixed-dim text-on-tertiary-fixed-variant text-label-sm font-label-sm mb-3">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span><span>VERIFIED LEGAL EXCHANGE</span>
+        </div>
+        <h1 class="font-headline-xl-mobile sm:font-display-hero text-headline-xl-mobile sm:text-display-hero text-on-surface mb-2">Legal Help &amp; Advisory</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Direct access to Bar Council-verified law firms and institutional legal counsel for individuals, corporations, and athletes with escrow-protected retainers.</p>
+      </div>
+      <div class="lg:col-span-4 flex flex-col gap-2 bg-surface-container-low p-4 rounded-xl border border-outline-variant/60">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50"><div class="w-7 h-7 rounded bg-tertiary-fixed/50 flex items-center justify-center text-tertiary"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">gavel</span></div><span class="font-label-md text-label-md text-on-surface font-semibold">100% Bar Council Verified</span></div>
+        <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50"><div class="w-7 h-7 rounded bg-primary-fixed/60 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">account_balance</span></div><span class="font-label-md text-label-md text-on-surface font-semibold">Escrow-Protected Retainers</span></div>
+        <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50"><div class="w-7 h-7 rounded bg-secondary-fixed/70 flex items-center justify-center text-secondary"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">lock</span></div><span class="font-label-md text-label-md text-on-surface font-semibold">Mutual NDA Enforced</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-space-md mb-space-lg shadow-sm">
+    <div class="flex flex-wrap items-center gap-2 border-b border-surface-container pb-3 mb-4" id="practice-tabs">
+      {% for t in ["All Legal Services","Corporate & Commercial","Criminal & Litigation","Property & Real Estate","Labour & Employment","Sports & Anti-Doping"] %}
+      <button class="practice-tab px-4 py-2 rounded-lg font-label-md text-label-md transition-colors {% if loop.first %}bg-primary-container text-on-primary{% else %}text-on-surface-variant hover:bg-surface-container hover:text-primary{% endif %}" data-tab="{{ t }}" type="button">{{ t }}</button>
+      {% endfor %}
+    </div>
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="relative flex-1 max-w-xl">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+        <input class="w-full h-10 pl-10 pr-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="firm-search" placeholder="Filter by firm, practice area, or city..." type="text">
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-label-sm font-label-sm text-on-surface-variant mr-1">CAPABILITIES:</span>
+        {% for c in ["Criminal Law","Corporate Law","Labour Law","Anti-Doping Law","Property Law"] %}
+        <button class="capability-pill px-2.5 py-1 rounded bg-surface-container-low hover:bg-primary-fixed text-on-surface-variant hover:text-primary border border-outline-variant/60 text-body-sm font-body-sm transition-colors" type="button">{{ c }}</button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-space-lg">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg text-on-surface">Verified Legal Firms</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Showing 1 Bar Council-verified law firm</p>
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest border border-outline-variant/70 text-body-sm font-body-sm text-on-surface-variant"><span class="material-symbols-outlined text-[16px] text-primary">sort</span><span>Sorted by: <strong class="font-semibold text-on-surface">Institutional Trust Score</strong></span></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+      <article id="firm-card" class="lg:col-span-8 bg-surface-container-lowest rounded-xl border border-outline-variant/80 p-space-lg shadow-sm hover:border-primary-container/40 hover:shadow-md transition-all duration-150">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-surface-container">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-tertiary-fixed/40 border border-tertiary-fixed-dim text-on-tertiary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>Tier 1 Verified</span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container-low border border-outline-variant/60 text-on-secondary-fixed-variant text-label-sm font-label-sm">Legal &amp; Advisory</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed/50 border border-primary-fixed-dim text-on-primary-fixed-variant text-label-sm font-label-sm"><span class="material-symbols-outlined text-[14px]">shield</span>Escrow Protected</span>
+          </div>
+          <div class="flex items-center gap-1 text-label-md font-label-md font-semibold"><span class="text-tertiary">★ 4.9</span><span class="text-on-surface-variant font-normal">(142 mandates)</span></div>
+        </div>
+        <div class="py-4">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-12 h-12 rounded-lg bg-primary flex items-center justify-center text-on-primary font-headline-md text-headline-md font-bold">B&amp;D</div>
+            <div><h3 class="font-headline-lg text-headline-lg text-on-surface">B&amp;D Associates</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Bar Council Registered • Institutional Practice</p></div>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mt-2">Multidisciplinary law firm offering legal advisory, drafting, research, compliance, and litigation support to individuals, corporations, and athletes delivering practical, strategic legal solutions.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 pb-5 border-b border-surface-container">
+          {% for c in ["Criminal Law","Corporate Law","Labour Law","Anti-Doping Law","Property Law"] %}
+          <span class="px-2.5 py-1 rounded bg-surface-container-low text-on-surface-variant text-body-sm font-body-sm border border-outline-variant/50">{{ c }}</span>
+          {% endfor %}
+        </div>
+        <div class="pt-4 flex flex-wrap items-center justify-end gap-2">
+          <a href="https://wa.me/918529171368?text=Hi%20TrustHub%2C%20please%20share%20credentials%20of%20B%26D%20Associates" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container-low text-on-surface border border-outline-variant text-label-md font-label-md transition-colors">View Credentials</a>
+          <a href="#mandate" class="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary text-on-primary text-label-md font-label-md transition-colors">Request Proposal</a>
+        </div>
+      </article>
+      <aside class="lg:col-span-4 bg-surface-container-low rounded-xl border border-outline-variant/70 p-space-lg flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1.5 text-label-sm font-label-sm text-primary mb-2"><span class="material-symbols-outlined text-[16px]">verified</span><span>TRUSTHUB VETTING STANDARD</span></div>
+          <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Institutional Counsel Verification</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-4">Every law firm listed on TrustHub undergoes Bar Council registration checks, active practice standing verification, and milestone-based escrow onboarding.</p>
+          <ul class="space-y-2 text-body-sm font-body-sm text-on-surface">
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span><span>Verified Bar Council Enrollment</span></li>
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span><span>Conflict-of-Interest Screening</span></li>
+            <li class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span><span>Escrow-Backed Fee Milestones</span></li>
+          </ul>
+        </div>
+        <div class="mt-6 pt-4 border-t border-outline-variant/60 flex items-center justify-between text-body-sm font-body-sm"><span class="text-on-surface-variant">Avg. Response SLA</span><span class="text-on-surface font-semibold">&lt; 4 Business Hours</span></div>
+      </aside>
+    </div>
+    <div class="hidden mt-4 p-4 rounded-lg bg-surface-container-low text-on-surface-variant text-body-md" id="no-results">No firms match your filter.</div>
+  </section>
+
+  <section id="mandate" class="scroll-mt-24">
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/80 p-space-xl shadow-sm">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-container-low border border-outline-variant/60 text-primary text-label-sm font-label-sm mb-2"><span class="material-symbols-outlined text-[14px]">lock</span><span>CONFIDENTIAL LEGAL DESK</span></div>
+        <h2 class="font-headline-xl-mobile sm:font-headline-xl text-headline-xl-mobile sm:text-headline-xl text-on-surface mb-1">Post a Confidential Legal Mandate</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Submit your legal requirement securely. Your identity remains protected until a mutual NDA is executed with matched Bar Council-verified counsel.</p>
+        <form class="space-y-4" id="legal-form" action="/cross-referral" method="POST">
+          <input type="hidden" name="target_service" value="Legal Help & Advisory">
+          <input type="hidden" name="requirement_details" id="requirement_details">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div><label class="block font-label-md text-label-md text-on-surface mb-1.5" for="user_name">Your Name</label><input class="{{ inp }}" id="user_name" name="user_name" required placeholder="Full Name" type="text"></div>
+            <div><label class="block font-label-md text-label-md text-on-surface mb-1.5" for="user_phone">WhatsApp Number</label><input class="{{ inp }}" id="user_phone" name="user_phone" required placeholder="e.g. 9811XXXXXX" type="tel"></div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="practice-area">Practice Area</label>
+              <select class="{{ inp }}" id="practice-area" required>
+                <option value="">Select practice area...</option>
+                <option>Corporate &amp; Commercial</option><option>Criminal &amp; Litigation</option><option>Property &amp; Real Estate</option><option>Labour &amp; Employment</option><option>Sports &amp; Anti-Doping</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="budget_range">Estimated Retainer / Budget</label>
+              <select class="{{ inp }}" id="budget_range" name="budget_range">
+                <option>Under ₹25,000</option><option>₹25,000 – ₹1,00,000</option><option>₹1,00,000 – ₹5,00,000</option><option>₹5,00,000+ (Institutional)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="mandate-summary">Case / Mandate Summary</label>
+            <textarea class="w-full p-3 rounded-lg bg-surface-container-lowest border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/20" id="mandate-summary" required rows="4" placeholder="Describe your legal matter, jurisdiction, and timeline without disclosing sensitive personal identifiers..."></textarea>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer"><input checked id="nda" class="w-4 h-4 rounded border-outline-variant text-primary-container" type="checkbox"><span class="text-body-md font-body-md text-on-surface">Require Mutual NDA before firm matching</span></label>
+            <button class="px-6 py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors" type="submit">Match with Verified Counsel →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const area = document.getElementById('practice-area');
+  document.querySelectorAll('.practice-tab').forEach(tab => tab.addEventListener('click', () => {
+    document.querySelectorAll('.practice-tab').forEach(t => {
+      t.classList.remove('bg-primary-container', 'text-on-primary');
+      t.classList.add('text-on-surface-variant', 'hover:bg-surface-container', 'hover:text-primary');
+    });
+    tab.classList.add('bg-primary-container', 'text-on-primary');
+    tab.classList.remove('text-on-surface-variant', 'hover:bg-surface-container', 'hover:text-primary');
+    for (const o of area.options) { if (o.text === tab.dataset.tab) { area.value = o.value || o.text; break; } }
+  }));
+  document.querySelectorAll('.capability-pill').forEach(p => p.addEventListener('click', () => {
+    p.classList.toggle('bg-primary-fixed'); p.classList.toggle('text-primary');
+  }));
+  const card = document.getElementById('firm-card');
+  document.getElementById('firm-search').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase().trim();
+    const ok = !q || card.innerText.toLowerCase().includes(q);
+    card.style.display = ok ? '' : 'none';
+    document.getElementById('no-results').classList.toggle('hidden', ok);
+  });
+  document.getElementById('legal-form').addEventListener('submit', () => {
+    document.getElementById('requirement_details').value =
+      'Practice area: ' + area.value + ' | Mutual NDA: ' + (document.getElementById('nda').checked ? 'Yes' : 'No') +
+      ' | Summary: ' + document.getElementById('mandate-summary').value;
+  });
+})();
+</script>
+{% endblock %}

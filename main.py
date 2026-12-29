@@ -160,6 +160,12 @@ async def tourism_north_india_page(request: Request):
     return templates.TemplateResponse(request=request, name="tourism_north_india.html", context={
         "current_user": current_user
     })
+@app.get("/client-solutions/legal-advisory", response_class=HTMLResponse)
+async def legal_advisory_page(request: Request):
+    current_user = get_current_user(request)
+    return templates.TemplateResponse(request=request, name="legal_advisory.html", context={
+        "current_user": current_user
+    })
 
 # 5. Post Lead
 @app.get("/post-lead", response_class=HTMLResponse)
